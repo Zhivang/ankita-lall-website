@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ankita Jasmine Lall | Academic Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d2c54; /* Navy Blue */
+            --secondary: #c5a059; /* Gold */
+            --dark: #1a1a1a;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(13, 44, 84, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .nav-logo span { color: var(--secondary); }
+
+        .nav-links { display: flex; gap: 30px; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            background: linear-gradient(135deg, rgba(13, 44, 84, 0.95), rgba(20, 30, 48, 0.9)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .profile-img-container {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(45deg, var(--secondary), transparent);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary);
+            background-color: #fff;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 0.5rem; color: var(--white); }
+        .hero h2 { font-size: 1.3rem; font-weight: 300; color: var(--secondary); margin-bottom: 1.5rem; }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--secondary);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* --- Stats --- */
+        .stats-container {
+            background: var(--white);
+            padding: 3rem 5%;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid #eee;
+        }
+        .stat-card:last-child { border-right: none; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); display: block; }
+        .stat-label { font-size: 0.9rem; color: #666; text-transform: uppercase; margin-top: 5px; }
+
+        /* --- Sections --- */
+        section {
+            padding: 5rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .section-header h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- Grids --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--secondary);
+            height: 100%;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+
+        .list-check li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+        .list-check li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* --- Timeline --- */
+        .timeline-section { position: relative; max-width: 900px; margin: 0 auto; }
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 2rem;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+        .date-badge {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* --- Publications --- */
+        .research-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .pub-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 3px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .pub-title { font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; display: block;}
+        .pub-meta { font-size: 0.85rem; color: #666; font-style: italic; }
+
+        /* --- Awards --- */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .award-box {
+            background: linear-gradient(135deg, var(--primary), #163b6b);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .award-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 3rem;
+        }
+        .footer-col h4 { color: var(--secondary); margin-bottom: 1rem; }
+        .footer-col p, .footer-col a { color: rgba(255,255,255,0.7); display: block; margin-bottom: 8px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .stats-container { grid-template-columns: 1fr; border-right: none; }
+            .stat-card { border-right: none; border-bottom: 1px solid #eee; }
+            .timeline-item { flex-direction: column; }
+            .nav-links { display: none; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">Dr. <span>Ankita Jasmine Lall</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#vision">Vision</a>
+            <a href="#experience">Journey</a>
+            <a href="#research">Research</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="profile-img-container">
+                <img src="https://0.academia-photos.com/251692904/105084276/94280042/s200_dr._ankita_jasmine.lall.jpeg" alt="Dr. Ankita Jasmine Lall" class="profile-img">
+            </div>
+            <h1>Dr. Ankita Jasmine Lall</h1>
+            <h2>Assistant Professor, Christ Church College, Kanpur</h2>
+            <div class="hero-badges">
+                <span class="badge">🥇 Gold Medalist (M.A.)</span>
+                <span class="badge">🥈 Silver Medalist (MBEF)</span>
+                <span class="badge">🎓 Ph.D. Economics</span>
+            </div>
+            <div>
+                <a href="#research" class="btn btn-primary">View Research</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <span class="stat-number">14+</span>
+            <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">22+</span>
+            <span class="stat-label">Publications</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">03</span>
+            <span class="stat-label">Ph.D. Scholars</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">04</span>
+            <span class="stat-label">Major Awards</span>
+        </div>
+    </div>
+
+    <section id="vision">
+        <div class="section-header">
+            <h2>Teaching Philosophy & Vision</h2>
+            <p>Empowering the next generation through innovation and strategic planning.</p>
+        </div>
+        <div class="about-grid">
+            <div class="card">
+                <h3>💡 Innovative Teaching Initiatives</h3>
+                <ul class="list-check">
+                    <li><strong>Blended Learning:</strong> Integrating classroom teaching with practical field visits to apply economic theories in real-world scenarios.</li>
+                    <li><strong>Digital Empowerment:</strong> Utilizing PPT presentations and online platforms (Google Meet, Zoom) to increase digital literacy.</li>
+                    <li><strong>Critical Thinking:</strong> Arranging group discussions, debates, and quizzes to develop communication skills and analytical aptitude.</li>
+                    <li><strong>Current Affairs:</strong> Connecting subject matter with daily economic events.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🚀 Future Roadmap (Next 5 Years)</h3>
+                <ul class="list-check">
+                    <li><strong>Departmental Vision:</strong> To create a research-oriented learning approach, build ICT-enabled infrastructure, and foster international collaborations.</li>
+                    <li><strong>Personal Goal:</strong> To adopt a learner-centric approach, work on current data analysis tools, and inculcate sustainable resource values among students.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="background-color: var(--white);">
+        <div class="section-header">
+            <h2>Professional Journey</h2>
+        </div>
+        <div class="timeline-section">
+            <div class="timeline-item">
+                <div>
+                    <span class="date-badge">July 2023 - Present</span>
+                    <h4>Assistant Professor</h4>
+                    <p><strong>Christ Church College, Kanpur</strong></p>
+                    <p>Faculty Advisor for Library Advisory Committee & Women Development Cell. Member of NAAC Steering Committee (Criteria VII).</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div>
+                    <span class="date-badge">Nov 2011 - July 2023</span>
+                    <h4>Assistant Professor & Coordinator</h4>
+                    <p><strong>Bundelkhand University, Jhansi</strong></p>
+                    <p>Coordinator for B.A. (Hons.) Economics. Member of Board of Studies. Organized International Summits and Workshops.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div>
+                    <span class="date-badge">2019</span>
+                    <h4>Ph.D. in Economics</h4>
+                    <p><strong>Bundelkhand University</strong></p>
+                    <p>Thesis: "Occupational Issues of Women Acquiring Higher Education with Special Reference to Bundelkhand Region."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research">
+        <div class="section-header">
+            <h2>Research & Publications</h2>
+            <p>Focus Areas: Women Empowerment, Socio-Economic Development, Finance.</p>
+        </div>
+        
+        <div class="research-container">
+            <div class="pub-card" style="background: #f0f4f8; border-color: var(--secondary);">
+                <span class="pub-title">Research Guidance</span>
+                <p>Approved Ph.D. Guide at Bundelkhand University since 2021. Currently supervising 03 Ph.D. Scholars.</p>
+            </div>
+            <div class="pub-card">
+                <span class="pub-title">Global Millets Production for a Sustainable Future</span>
+                <span class="pub-meta">Book Chapter | Springer Nature (2025)</span>
+            </div>
+            <div class="pub-card">
+                <span class="pub-title">Assessing Perceived Risk in Consumers Preference of Street Food</span>
+                <span class="pub-meta">International Journal of Creative Research Thoughts (2023)</span>
+            </div>
+            <div class="pub-card">
+                <span class="pub-title">An Analysis of India- South Korea Trade Relation</span>
+                <span class="pub-meta">Intl. Journal of Humanities Social Science and Management (2023)</span>
+            </div>
+            <div class="pub-card">
+                <span class="pub-title">A Review of Status and Rights of Acid Attack Victims in India</span>
+                <span class="pub-meta">IJCRT (2023)</span>
+            </div>
+            <div class="pub-card">
+                <span class="pub-title">Gender Inequality in India (UP, Uttarakhand & Kerala)</span>
+                <span class="pub-meta">UPUEA Economic Journal (2013)</span>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="https://share.google/ncVd7vbD6AiYc1ZFW" target="_blank" class="btn btn-primary">View Full Research Profile</a>
+        </div>
+    </section>
+
+    <section style="background-color: var(--primary); color: white;">
+        <div class="about-grid">
+            <div>
+                <h3 style="color: white; margin-bottom: 1rem;">🌍 Social Responsibility</h3>
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 10px;">
+                    <h4 style="color: var(--secondary);">WSSUDHA Foundation</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Role:</strong> Treasurer & Life Member</p>
+                    <p>Working for societal development and promoting academia globally through international collaborations (Brazil, Indonesia, Sri Lanka) to exchange ideas and resources.</p>
+                </div>
+            </div>
+            <div>
+                <h3 style="color: white; margin-bottom: 1rem;">🏆 Honors & Awards</h3>
+                <div class="awards-grid">
+                    <div class="award-box" style="padding: 1.5rem;">
+                        <span class="award-icon">🥇</span>
+                        <h4>Gold Medalist</h4>
+                        <p style="font-size: 0.9rem;">M.A. Economics</p>
+                    </div>
+                    <div class="award-box" style="padding: 1.5rem;">
+                        <span class="award-icon">🥈</span>
+                        <h4>Silver Medalist</h4>
+                        <p style="font-size: 0.9rem;">MBEF</p>
+                    </div>
+                    <div class="award-box" style="padding: 1.5rem;">
+                        <span class="award-icon">📜</span>
+                        <h4>Best Paper</h4>
+                        <p style="font-size: 0.9rem;">UPUEA (2013)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Dr. Ankita Jasmine Lall</h4>
+                <p>Assistant Professor</p>
+                <p>Department of Economics</p>
+                <p>Christ Church College, Kanpur</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>📞 7355390376</p>
+                <p>✉️ ankita.braganza@yahoo.co.in</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <a href="https://share.google/8I1vDAzPFqaMmz2Xd">Christ Church College Profile</a>
+                <a href="https://drive.google.com/file/d/14PyBRO8Fst39-CkaUD5tvUN1X3c2r6YW/view?usp=drivesdk">Download CV</a>
+            </div>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.9rem;">© 2024 Dr. Ankita Jasmine Lall. Dedicated to Education.</p>
+    </footer>
+
+</body>
+</html>
