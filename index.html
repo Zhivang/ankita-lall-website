@@ -1,1949 +1,1791 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Ankita Jasmine Lall - Academic Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-burgundy: #6B2737;
-            --accent-gold: #C9A961;
-            --deep-navy: #1A2332;
-            --soft-cream: #FAF7F2;
-            --warm-white: #FFFFFF;
-            --text-dark: #2C2C2C;
-            --text-medium: #5A5A5A;
-            --border-light: #E5DFD6;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: var(--text-dark);
-            background: var(--soft-cream);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(250, 247, 242, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-light);
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1.2rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-burgundy);
-            letter-spacing: 0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-gold);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-burgundy);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 8rem 3rem 4rem;
-            background: linear-gradient(135deg, var(--soft-cream) 0%, #F5EFE7 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(201, 169, 97, 0.1) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(-30px, -30px) rotate(5deg); }
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 4.5rem;
-            font-weight: 700;
-            color: var(--primary-burgundy);
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero-text .subtitle {
-            font-size: 1.4rem;
-            color: var(--text-medium);
-            margin-bottom: 1rem;
-            font-weight: 400;
-            animation: fadeInUp 1s ease 0.2s backwards;
-        }
-
-        .hero-text .affiliation {
-            font-size: 1.1rem;
-            color: var(--accent-gold);
-            margin-bottom: 2.5rem;
-            font-weight: 600;
-            animation: fadeInUp 1s ease 0.4s backwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-image {
-            position: relative;
-            animation: fadeIn 1.2s ease 0.6s backwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .image-wrapper {
-            position: relative;
-            width: 400px;
-            height: 400px;
-            margin: 0 auto;
-        }
-
-        .image-wrapper::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            left: -20px;
-            right: 20px;
-            bottom: 20px;
-            background: var(--accent-gold);
-            border-radius: 12px;
-            z-index: -1;
-        }
-
-        .image-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-        }
-
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-            animation: fadeInUp 1s ease 0.8s backwards;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 1.5rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-number {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-burgundy);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: var(--text-medium);
-            margin-top: 0.5rem;
-        }
-
-        /* Quick Links */
-        .quick-links {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: var(--primary-burgundy);
-            color: white;
-            box-shadow: 0 4px 15px rgba(107, 39, 55, 0.3);
-        }
-
-        .btn-primary:hover {
-            background: #552030;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(107, 39, 55, 0.4);
-        }
-
-        .btn-secondary {
-            background: white;
-            color: var(--primary-burgundy);
-            border: 2px solid var(--primary-burgundy);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary-burgundy);
-            color: white;
-        }
-
-        /* Section Styling */
-        section {
-            padding: 6rem 3rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--primary-burgundy);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: var(--accent-gold);
-        }
-
-        .section-subtitle {
-            font-size: 1.1rem;
-            color: var(--text-medium);
-            margin-top: 1.5rem;
-        }
-
-        /* About Section */
-        #about {
-            background: white;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.9;
-            color: var(--text-dark);
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        .about-text strong {
-            color: var(--primary-burgundy);
-            font-weight: 600;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, var(--primary-burgundy) 0%, #8B3545 100%);
-            color: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(107, 39, 55, 0.2);
-        }
-
-        .highlight-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent-gold);
-        }
-
-        .highlight-box ul {
-            list-style: none;
-        }
-
-        .highlight-box li {
-            padding: 0.8rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            display: flex;
-            align-items: center;
-        }
-
-        .highlight-box li:last-child {
-            border-bottom: none;
-        }
-
-        .highlight-box li::before {
-            content: '▸';
-            color: var(--accent-gold);
-            margin-right: 1rem;
-            font-size: 1.2rem;
-        }
-
-        /* Education Section */
-        #education {
-            background: var(--soft-cream);
-        }
-
-        .education-timeline {
-            position: relative;
-            padding-left: 3rem;
-        }
-
-        .education-timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(to bottom, var(--accent-gold), var(--primary-burgundy));
-        }
-
-        .education-item {
-            position: relative;
-            margin-bottom: 3rem;
-            padding: 2rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .education-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-        }
-
-        .education-item::before {
-            content: '';
-            position: absolute;
-            left: -3.75rem;
-            top: 2rem;
-            width: 15px;
-            height: 15px;
-            background: var(--accent-gold);
-            border: 3px solid var(--soft-cream);
-            border-radius: 50%;
-        }
-
-        .education-item h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.6rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 0.5rem;
-        }
-
-        .education-item .institution {
-            color: var(--text-medium);
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-item .year {
-            color: var(--accent-gold);
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .education-item .percentage {
-            margin-top: 0.8rem;
-            font-weight: 500;
-            color: var(--primary-burgundy);
-        }
-
-        /* Experience Section */
-        #experience {
-            background: white;
-        }
-
-        .experience-grid {
-            display: grid;
-            gap: 2rem;
-        }
-
-        .experience-card {
-            background: var(--soft-cream);
-            padding: 2.5rem;
-            border-radius: 12px;
-            border-left: 4px solid var(--accent-gold);
-            transition: all 0.3s ease;
-        }
-
-        .experience-card:hover {
-            border-left-color: var(--primary-burgundy);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-        }
-
-        .experience-card h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 0.8rem;
-        }
-
-        .experience-card .duration {
-            color: var(--accent-gold);
-            font-weight: 600;
-            margin-bottom: 1rem;
-            font-size: 1rem;
-        }
-
-        .experience-card .institution {
-            color: var(--text-medium);
-            margin-bottom: 1.5rem;
-            font-size: 1.05rem;
-        }
-
-        .experience-card ul {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .experience-card li {
-            padding-left: 1.5rem;
-            position: relative;
-            margin-bottom: 0.8rem;
-            line-height: 1.6;
-        }
-
-        .experience-card li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: var(--accent-gold);
-            font-size: 1.5rem;
-            line-height: 1;
-        }
-
-        /* Research Section */
-        #research {
-            background: linear-gradient(135deg, #FAF7F2 0%, #F0EBE3 100%);
-        }
-
-        .research-areas {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .research-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .research-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
-        }
-
-        .research-icon {
-            width: 70px;
-            height: 70px;
-            background: var(--accent-gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2rem;
-        }
-
-        .research-card h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.6rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 1rem;
-        }
-
-        .research-card p {
-            color: var(--text-medium);
-            line-height: 1.7;
-        }
-
-        /* PhD Research Highlight */
-        .phd-highlight {
-            background: white;
-            padding: 3rem;
-            border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            margin-top: 3rem;
-        }
-
-        .phd-highlight h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.2rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 1.5rem;
-        }
-
-        .phd-highlight .thesis-title {
-            font-size: 1.3rem;
-            font-style: italic;
-            color: var(--accent-gold);
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-
-        .phd-highlight p {
-            font-size: 1.05rem;
-            line-height: 1.9;
-            color: var(--text-dark);
-            margin-bottom: 1.5rem;
-        }
-
-        .phd-details {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 2px solid var(--border-light);
-        }
-
-        .phd-detail-item {
-            display: flex;
-            align-items: start;
-            gap: 1rem;
-        }
-
-        .phd-detail-item strong {
-            color: var(--primary-burgundy);
-            min-width: 120px;
-        }
-
-        /* Publications Section */
-        #publications {
-            background: white;
-        }
-
-        .publication-stats {
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            margin-bottom: 4rem;
-        }
-
-        .pub-stat {
-            text-align: center;
-            padding: 2rem;
-            background: var(--soft-cream);
-            border-radius: 12px;
-            min-width: 200px;
-        }
-
-        .pub-stat-number {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--primary-burgundy);
-        }
-
-        .pub-stat-label {
-            color: var(--text-medium);
-            margin-top: 0.5rem;
-            font-weight: 500;
-        }
-
-        .publications-list {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .publication-item {
-            background: var(--soft-cream);
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent-gold);
-            transition: all 0.3s ease;
-        }
-
-        .publication-item:hover {
-            border-left-color: var(--primary-burgundy);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transform: translateX(5px);
-        }
-
-        .publication-item .authors {
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .publication-item .title {
-            font-size: 1.1rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 0.5rem;
-            line-height: 1.5;
-        }
-
-        .publication-item .journal {
-            color: var(--text-medium);
-            font-style: italic;
-            font-size: 0.95rem;
-        }
-
-        .publication-item .year {
-            color: var(--accent-gold);
-            font-weight: 600;
-            margin-left: 0.5rem;
-        }
-
-        /* Awards Section */
-        #awards {
-            background: linear-gradient(135deg, var(--primary-burgundy) 0%, #8B3545 100%);
-            color: white;
-        }
-
-        #awards .section-title {
-            color: var(--accent-gold);
-        }
-
-        #awards .section-title::after {
-            background: white;
-        }
-
-        #awards .section-subtitle {
-            color: rgba(255,255,255,0.9);
-        }
-
-        .awards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .award-card {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            padding: 2.5rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: all 0.3s ease;
-        }
-
-        .award-card:hover {
-            background: rgba(255,255,255,0.15);
-            transform: translateY(-5px);
-        }
-
-        .award-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .award-card h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-        }
-
-        .award-card p {
-            line-height: 1.7;
-            font-size: 1.05rem;
-        }
-
-        .award-year {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.5rem 1rem;
-            background: rgba(255,255,255,0.2);
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        /* Academic Activities */
-        #activities {
-            background: var(--soft-cream);
-        }
-
-        .activities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .activity-category {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        }
-
-        .activity-category h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--accent-gold);
-        }
-
-        .activity-category ul {
-            list-style: none;
-        }
-
-        .activity-category li {
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border-light);
-            line-height: 1.6;
-            color: var(--text-dark);
-        }
-
-        .activity-category li:last-child {
-            border-bottom: none;
-        }
-
-        .activity-category li strong {
-            color: var(--primary-burgundy);
-        }
-
-        /* Teaching Philosophy */
-        #teaching {
-            background: white;
-        }
-
-        .teaching-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .teaching-box {
-            background: var(--soft-cream);
-            padding: 2.5rem;
-            border-radius: 12px;
-            border-top: 4px solid var(--accent-gold);
-        }
-
-        .teaching-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 1.5rem;
-        }
-
-        .teaching-box ul {
-            list-style: none;
-        }
-
-        .teaching-box li {
-            padding: 1rem 0 1rem 2rem;
-            position: relative;
-            line-height: 1.7;
-        }
-
-        .teaching-box li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--accent-gold);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        /* Memberships */
-        #memberships {
-            background: var(--soft-cream);
-        }
-
-        .membership-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .membership-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .membership-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
-        }
-
-        .membership-card h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.6rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 1rem;
-        }
-
-        .membership-card p {
-            color: var(--text-medium);
-            line-height: 1.7;
-        }
-
-        .membership-badge {
-            display: inline-block;
-            padding: 0.6rem 1.5rem;
-            background: var(--accent-gold);
-            color: white;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-top: 1rem;
-        }
-
-        /* Vision Section */
-        #vision {
-            background: linear-gradient(135deg, #1A2332 0%, #2C3E50 100%);
-            color: white;
-        }
-
-        #vision .section-title {
-            color: var(--accent-gold);
-        }
-
-        #vision .section-title::after {
-            background: white;
-        }
-
-        #vision .section-subtitle {
-            color: rgba(255,255,255,0.9);
-        }
-
-        .vision-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 3rem;
-        }
-
-        .vision-box {
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-            padding: 3rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .vision-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            color: var(--accent-gold);
-            margin-bottom: 2rem;
-        }
-
-        .vision-box ul {
-            list-style: none;
-        }
-
-        .vision-box li {
-            padding: 1.2rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            line-height: 1.7;
-            font-size: 1.05rem;
-        }
-
-        .vision-box li:last-child {
-            border-bottom: none;
-        }
-
-        /* Contact Section */
-        #contact {
-            background: white;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .contact-info {
-            background: var(--soft-cream);
-            padding: 3rem;
-            border-radius: 12px;
-        }
-
-        .contact-info h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            color: var(--primary-burgundy);
-            margin-bottom: 2rem;
-        }
-
-        .contact-item {
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: start;
-            gap: 1rem;
-        }
-
-        .contact-icon {
-            font-size: 1.5rem;
-            color: var(--accent-gold);
-            min-width: 30px;
-        }
-
-        .contact-details h4 {
-            color: var(--primary-burgundy);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-details p {
-            color: var(--text-medium);
-            line-height: 1.6;
-        }
-
-        .contact-details a {
-            color: var(--primary-burgundy);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-details a:hover {
-            color: var(--accent-gold);
-        }
-
-        .resources-box {
-            background: linear-gradient(135deg, var(--primary-burgundy) 0%, #8B3545 100%);
-            color: white;
-            padding: 3rem;
-            border-radius: 12px;
-        }
-
-        .resources-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            color: var(--accent-gold);
-            margin-bottom: 2rem;
-        }
-
-        .resource-link {
-            display: block;
-            padding: 1.2rem;
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s ease;
-        }
-
-        .resource-link:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateX(5px);
-        }
-
-        .resource-link strong {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--accent-gold);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--deep-navy);
-            color: white;
-            padding: 3rem;
-            text-align: center;
-        }
-
-        footer p {
-            opacity: 0.8;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .hero-content,
-            .about-content,
-            .teaching-content,
-            .vision-grid,
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                gap: 1.5rem;
-            }
-
-            .hero-text h1 {
-                font-size: 3.5rem;
-            }
-
-            .image-wrapper {
-                width: 350px;
-                height: 350px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-container {
-                padding: 1rem 1.5rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 6rem 1.5rem 3rem;
-            }
-
-            .hero-text h1 {
-                font-size: 2.8rem;
-            }
-
-            .hero-text .subtitle {
-                font-size: 1.2rem;
-            }
-
-            section {
-                padding: 4rem 1.5rem;
-            }
-
-            .section-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .image-wrapper {
-                width: 280px;
-                height: 280px;
-            }
-
-            .quick-links {
-                flex-direction: column;
-            }
-
-            .phd-details {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Scroll Animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Ankita Jasmine Lall | Academic Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #0d2c54;
+--secondary: #c5a059;
+--dark: #1a1a1a;
+--light: #f4f7f6;
+--white: #ffffff;
+--shadow: 0 10px 30px rgba(0,0,0,0.1);
+--transition: all 0.3s ease;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Roboto', sans-serif;
+color: var(--dark);
+background-color: var(--light);
+line-height: 1.7;
+overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5 {
+font-family: 'Poppins', sans-serif;
+color: var(--primary);
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* Navigation */
+nav {
+background: rgba(13, 44, 84, 0.95);
+backdrop-filter: blur(10px);
+padding: 1rem 5%;
+position: sticky;
+top: 0;
+z-index: 1000;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.nav-logo {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--white);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.nav-logo span { color: var(--secondary); }
+
+.nav-links {
+display: flex;
+gap: 30px;
+}
+
+.nav-links a {
+color: rgba(255,255,255,0.8);
+font-weight: 500;
+font-size: 0.95rem;
+transition: var(--transition);
+position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+color: var(--secondary);
+}
+
+.nav-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: -5px;
+left: 0;
+background-color: var(--secondary);
+transition: var(--transition);
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+/* Hero Section */
+.hero {
+position: relative;
+min-height: 90vh;
+background: linear-gradient(135deg, rgba(13, 44, 84, 0.95), rgba(20, 30, 48, 0.9)),
+url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+background-size: cover;
+background-attachment: fixed;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: var(--white);
+padding: 2rem;
+overflow: hidden;
+}
+
+.hero::before {
+content: '';
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: radial-gradient(circle at center, transparent 0%, #000 100%);
+opacity: 0.4;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 900px;
+animation: fadeInUp 1s ease-out;
+}
+
+.profile-img-container {
+width: 220px;
+height: 220px;
+margin: 0 auto 2rem;
+border-radius: 50%;
+padding: 8px;
+background: linear-gradient(45deg, var(--secondary), transparent);
+box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+animation: pulse 3s infinite;
+}
+
+.profile-img {
+width: 100%;
+height: 100%;
+border-radius: 50%;
+object-fit: cover;
+border: 5px solid var(--primary);
+background-color: #fff;
+}
+
+.hero h1 {
+font-size: 3.5rem;
+margin-bottom: 0.5rem;
+color: var(--white);
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero h2 {
+font-size: 1.5rem;
+font-weight: 300;
+color: var(--secondary);
+margin-bottom: 1.5rem;
+}
+
+.hero-badges {
+display: flex;
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+margin-bottom: 2.5rem;
+}
+
+.badge {
+background: rgba(255,255,255,0.1);
+border: 1px solid var(--secondary);
+color: var(--white);
+padding: 8px 20px;
+border-radius: 30px;
+font-size: 0.9rem;
+font-weight: 500;
+backdrop-filter: blur(5px);
+}
+
+.cta-group {
+display: flex;
+gap: 15px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.btn {
+padding: 12px 30px;
+border-radius: 50px;
+font-weight: 600;
+text-transform: uppercase;
+font-size: 0.9rem;
+transition: var(--transition);
+cursor: pointer;
+letter-spacing: 1px;
+}
+
+.btn-primary {
+background: var(--secondary);
+color: var(--primary);
+border: 2px solid var(--secondary);
+}
+
+.btn-primary:hover {
+background: transparent;
+color: var(--secondary);
+transform: translateY(-3px);
+box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.btn-outline {
+background: transparent;
+color: var(--white);
+border: 2px solid rgba(255,255,255,0.3);
+}
+
+.btn-outline:hover {
+border-color: var(--white);
+background: rgba(255,255,255,0.1);
+}
+
+/* Stats Section */
+.stats-container {
+background: var(--white);
+padding: 3rem 5%;
+margin-top: -60px;
+position: relative;
+z-index: 10;
+border-radius: 20px 20px 0 0;
+box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 30px;
+}
+
+.stat-card {
+text-align: center;
+padding: 1.5rem;
+transition: var(--transition);
+border-right: 1px solid #eee;
+}
+
+.stat-card:last-child { border-right: none; }
+.stat-card:hover { transform: translateY(-5px); }
+
+.stat-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); display: block; line-height: 1; }
+.stat-label { font-size: 0.9rem; color: #666; font-weight: 500; text-transform: uppercase; margin-top: 10px; display: block;}
+
+/* General Section Styles */
+section {
+padding: 6rem 5%;
+max-width: 1300px;
+margin: 0 auto;
+}
+
+.section-header {
+text-align: center;
+margin-bottom: 4rem;
+}
+
+.section-header h2 {
+font-size: 2.5rem;
+font-weight: 700;
+margin-bottom: 1rem;
+position: relative;
+display: inline-block;
+}
+
+.section-header h2::after {
+content: '';
+width: 80px;
+height: 4px;
+background: var(--secondary);
+position: absolute;
+bottom: -15px;
+left: 50%;
+transform: translateX(-50%);
+border-radius: 2px;
+}
+
+.section-header p {
+color: #666;
+max-width: 700px;
+margin: 1.5rem auto 0;
+font-size: 1.05rem;
+}
+
+/* Card Styles */
+.card {
+background: var(--white);
+padding: 2.5rem;
+border-radius: 15px;
+box-shadow: var(--shadow);
+transition: var(--transition);
+margin-bottom: 2rem;
+border-left: 5px solid var(--secondary);
+}
+
+.card:hover { 
+transform: translateY(-5px); 
+box-shadow: 0 15px 40px rgba(0,0,0,0.15); 
+}
+
+.card h3 { 
+font-size: 1.5rem; 
+margin-bottom: 1.5rem; 
+display: flex; 
+align-items: center; 
+gap: 10px; 
+}
+
+.card p { 
+margin-bottom: 1rem; 
+color: #555;
+line-height: 1.8;
+}
+
+.list-check {
+margin-top: 1rem;
+}
+
+.list-check li {
+position: relative;
+padding-left: 25px;
+margin-bottom: 10px;
+color: #555;
+line-height: 1.7;
+}
+
+.list-check li::before {
+content: '✔';
+position: absolute;
+left: 0;
+color: var(--secondary);
+font-weight: bold;
+}
+
+/* About Grid */
+.about-grid {
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 2.5rem;
+align-items: start;
+}
+
+/* Timeline */
+.timeline-section { 
+position: relative; 
+padding: 2rem 0;
+}
+
+.timeline-section::before {
+content: '';
+position: absolute;
+left: 50%;
+transform: translateX(-50%);
+width: 2px;
+height: 100%;
+background: #e0e0e0;
+z-index: 0;
+}
+
+.timeline-item {
+display: flex;
+justify-content: space-between;
+margin-bottom: 3rem;
+position: relative;
+z-index: 1;
+}
+
+.timeline-item:nth-child(even) { 
+flex-direction: row-reverse; 
+}
+
+.timeline-content {
+width: 45%;
+background: var(--white);
+padding: 2rem;
+border-radius: 10px;
+box-shadow: var(--shadow);
+position: relative;
+transition: var(--transition);
+}
+
+.timeline-content:hover { 
+transform: scale(1.02); 
+}
+
+.timeline-dot {
+width: 20px;
+height: 20px;
+background: var(--secondary);
+border-radius: 50%;
+position: absolute;
+left: 50%;
+top: 2rem;
+transform: translateX(-50%);
+border: 4px solid var(--white);
+box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.3);
+z-index: 2;
+}
+
+.date-badge {
+display: inline-block;
+background: var(--primary);
+color: var(--white);
+padding: 5px 15px;
+border-radius: 20px;
+font-size: 0.8rem;
+margin-bottom: 1rem;
+font-weight: 600;
+}
+
+.timeline-content h4 {
+color: var(--primary);
+font-size: 1.3rem;
+margin-bottom: 0.5rem;
+}
+
+.timeline-content .institution {
+color: var(--secondary);
+font-weight: 600;
+margin-bottom: 1rem;
+}
+
+/* Research Grid */
+.research-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+gap: 25px;
+}
+
+.publication-card {
+background: var(--white);
+padding: 2rem;
+border-radius: 10px;
+border-top: 4px solid var(--primary);
+box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+transition: var(--transition);
+display: flex;
+flex-direction: column;
+min-height: 200px;
+}
+
+.publication-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+border-top-color: var(--secondary);
+}
+
+.pub-type {
+font-size: 0.75rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: #999;
+margin-bottom: 10px;
+}
+
+.pub-title {
+font-weight: 600;
+color: var(--primary);
+margin-bottom: 1rem;
+line-height: 1.4;
+flex-grow: 1;
+}
+
+.pub-authors {
+font-size: 0.9rem;
+color: #666;
+margin-bottom: 0.5rem;
+}
+
+.pub-journal {
+font-style: italic;
+color: #666;
+font-size: 0.9rem;
+margin-top: auto;
+}
+
+.pub-year {
+color: var(--secondary);
+font-weight: 600;
+margin-left: 0.3rem;
+}
+
+/* Awards Grid */
+.awards-wrapper {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 25px;
+}
+
+.award-box {
+background: linear-gradient(135deg, var(--primary), #163b6b);
+color: var(--white);
+padding: 2rem;
+border-radius: 12px;
+text-align: center;
+position: relative;
+overflow: hidden;
+transition: var(--transition);
+}
+
+.award-box:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.award-box::after {
+content: '';
+position: absolute;
+top: 0; right: 0;
+width: 80px;
+height: 80px;
+background: var(--secondary);
+opacity: 0.1;
+border-radius: 0 0 0 100%;
+}
+
+.award-icon { 
+font-size: 3rem; 
+margin-bottom: 1rem; 
+display: block; 
+}
+
+.award-box h3 {
+color: var(--secondary);
+font-size: 1.3rem;
+margin-bottom: 0.8rem;
+}
+
+.award-box p {
+color: rgba(255,255,255,0.9);
+line-height: 1.6;
+}
+
+/* Activities Grid */
+.activities-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 2rem;
+}
+
+/* PhD Highlight Box */
+.phd-highlight {
+background: var(--white);
+padding: 3rem;
+border-radius: 15px;
+box-shadow: var(--shadow);
+margin-top: 3rem;
+border-left: 5px solid var(--primary);
+}
+
+.phd-highlight h3 {
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 1.5rem;
+}
+
+.thesis-title {
+font-size: 1.2rem;
+font-style: italic;
+color: var(--secondary);
+margin-bottom: 2rem;
+line-height: 1.6;
+font-weight: 500;
+}
+
+.phd-details {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 2rem;
+margin-top: 2rem;
+padding-top: 2rem;
+border-top: 2px solid #e0e0e0;
+}
+
+.phd-detail-item {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+
+.phd-detail-item strong {
+color: var(--primary);
+font-weight: 600;
+}
+
+/* Membership Cards */
+.membership-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+}
+
+/* Vision Grid */
+.vision-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+gap: 3rem;
+}
+
+.vision-box {
+background: rgba(255,255,255,0.05);
+backdrop-filter: blur(10px);
+padding: 3rem;
+border-radius: 12px;
+border: 1px solid rgba(255,255,255,0.1);
+}
+
+.vision-box h3 {
+font-size: 1.8rem;
+color: var(--secondary);
+margin-bottom: 2rem;
+}
+
+.vision-box ul li {
+padding: 1.2rem 0;
+border-bottom: 1px solid rgba(255,255,255,0.1);
+line-height: 1.7;
+font-size: 1.05rem;
+}
+
+.vision-box ul li:last-child {
+border-bottom: none;
+}
+
+/* Contact Grid */
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 3rem;
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.contact-box {
+background: var(--white);
+padding: 3rem;
+border-radius: 15px;
+box-shadow: var(--shadow);
+}
+
+.contact-box h3 {
+font-size: 1.8rem;
+color: var(--primary);
+margin-bottom: 2rem;
+}
+
+.contact-item {
+margin-bottom: 1.5rem;
+display: flex;
+align-items: start;
+gap: 1rem;
+}
+
+.contact-icon {
+font-size: 1.5rem;
+color: var(--secondary);
+min-width: 30px;
+}
+
+.contact-details h4 {
+color: var(--primary);
+font-weight: 600;
+margin-bottom: 0.5rem;
+font-size: 1rem;
+}
+
+.contact-details p {
+color: #666;
+line-height: 1.6;
+}
+
+.contact-details a {
+color: var(--primary);
+transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+color: var(--secondary);
+}
+
+.resource-link {
+display: block;
+padding: 1rem;
+background: var(--light);
+border-radius: 8px;
+margin-bottom: 1rem;
+transition: var(--transition);
+border-left: 3px solid var(--secondary);
+}
+
+.resource-link:hover {
+background: #e8e8e8;
+transform: translateX(5px);
+}
+
+.resource-link strong {
+display: block;
+margin-bottom: 0.3rem;
+color: var(--primary);
+}
+
+.resource-link span {
+color: #666;
+font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+background: var(--primary);
+color: var(--white);
+padding: 4rem 5% 2rem;
+}
+
+.footer-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+text-align: left;
+max-width: 1200px;
+margin: 0 auto 3rem;
+}
+
+.footer-col h4 { 
+color: var(--secondary); 
+margin-bottom: 1.5rem; 
+font-size: 1.2rem; 
+}
+
+.footer-col p { 
+color: rgba(255,255,255,0.7); 
+font-size: 0.9rem; 
+margin-bottom: 10px;
+line-height: 1.7;
+}
+
+.footer-col a {
+color: rgba(255,255,255,0.7);
+transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+color: var(--secondary);
+}
+
+.copyright {
+border-top: 1px solid rgba(255,255,255,0.1);
+padding-top: 2rem;
+text-align: center;
+color: rgba(255,255,255,0.5);
+font-size: 0.9rem;
+}
+
+.designer-credit {
+text-align: center;
+margin-top: 1rem;
+padding-top: 1rem;
+border-top: 1px solid rgba(255,255,255,0.05);
+color: rgba(255,255,255,0.6);
+font-size: 0.85rem;
+}
+
+.designer-credit a {
+color: var(--secondary);
+font-weight: 600;
+transition: color 0.3s ease;
+}
+
+.designer-credit a:hover {
+color: #d4b167;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+70% { box-shadow: 0 0 0 20px rgba(197, 160, 89, 0); }
+100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+.about-grid {
+grid-template-columns: 1fr;
+}
+.contact-grid {
+grid-template-columns: 1fr;
+}
+.vision-grid {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 768px) {
+.hero h1 { font-size: 2.2rem; }
+.hero h2 { font-size: 1.2rem; }
+.nav-links { display: none; }
+.stats-container { 
+grid-template-columns: 1fr; 
+}
+.stat-card { 
+border-right: none; 
+border-bottom: 1px solid #eee; 
+}
+.stat-card:last-child {
+border-bottom: none;
+}
+.timeline-section::before { left: 20px; }
+.timeline-item { 
+flex-direction: column !important; 
+margin-left: 40px; 
+}
+.timeline-dot { 
+left: 10px;
+transform: translateX(0);
+}
+.timeline-content { width: 100%; }
+section { padding: 4rem 1.5rem; }
+.profile-img-container {
+width: 180px;
+height: 180px;
+}
+.cta-group {
+flex-direction: column;
+}
+.btn {
+width: 100%;
+}
+}
+
+@media (max-width: 480px) {
+.hero h1 { font-size: 1.8rem; }
+.section-header h2 { font-size: 2rem; }
+.card { padding: 1.5rem; }
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <div class="logo">Dr. Ankita Jasmine Lall</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Dr. Ankita Jasmine Lall</h1>
-                <p class="subtitle">Assistant Professor of Economics</p>
-                <p class="affiliation">Christ Church College, Kanpur</p>
-                
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">14+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">22</span>
-                        <span class="stat-label">Publications</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">03</span>
-                        <span class="stat-label">PhD Scholars</span>
-                    </div>
-                </div>
-
-                <div class="quick-links">
-                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                    <a href="#publications" class="btn btn-secondary">View Research</a>
-                </div>
-            </div>
-
-            <div class="hero-image">
-                <div class="image-wrapper">
-                    <img src="https://0.academia-photos.com/251692904/105084276/94280042/s200_dr._ankita_jasmine.lall.jpeg" alt="Dr. Ankita Jasmine Lall">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="section-header">
-            <h2 class="section-title">About Me</h2>
-            <p class="section-subtitle">Dedicated to advancing economic research and women's empowerment</p>
-        </div>
-
-        <div class="about-content">
-            <div class="about-text">
-                <p>Dr. Ankita Jasmine Lall is a distinguished Assistant Professor in the Department of Economics at <strong>Christ Church College, Kanpur</strong>, where she has been contributing to academic excellence since July 2023. With an impressive academic background and <strong>14 years of teaching experience</strong>, she has established herself as a prominent researcher in the fields of Economics and Women Empowerment.</p>
-
-                <p>Her academic journey is marked by exceptional achievements, including a <strong>Gold Medal for M.A. (Economics)</strong> and a <strong>Silver Medal for MBEF</strong>, both for achieving the highest scores. She is a <strong>UGC-NET qualified</strong> scholar and has completed her Ph.D. focused on "Occupational Issues of Women Acquiring Higher Education with Special reference to Bundelkhand Region of Uttar Pradesh."</p>
-
-                <p>Dr. Lall's research expertise encompasses <strong>Gender Inequality Index calculation</strong>, women's labor force participation, and educational accessibility in backward regions. She has been an <strong>approved Ph.D. Research Guide</strong> since 2021 and currently supervises three doctoral scholars at Bundelkhand University.</p>
-
-                <p>Her commitment extends beyond the classroom through active involvement in organizing international summits, workshops, and conferences. As a member of <strong>WSSUDHA Foundation</strong>, she contributes to collaborative initiatives for human and societal development at international, national, and regional levels.</p>
-            </div>
-
-            <div class="highlight-box">
-                <h3>Areas of Expertise</h3>
-                <ul>
-                    <li>Economics & Development Studies</li>
-                    <li>Women Empowerment & Gender Studies</li>
-                    <li>Higher Education Policy</li>
-                    <li>Labor Economics</li>
-                    <li>Regional Economic Development</li>
-                    <li>Research Methodology & Data Analytics</li>
-                    <li>Business Economics & Finance</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education">
-        <div class="section-header">
-            <h2 class="section-title">Educational Qualifications</h2>
-            <p class="section-subtitle">A journey of academic excellence and meritorious achievements</p>
-        </div>
-
-        <div class="education-timeline">
-            <div class="education-item">
-                <h3>Ph.D. in Economics</h3>
-                <p class="institution">Bundelkhand University, Jhansi</p>
-                <p class="year">2019</p>
-                <p><strong>Thesis:</strong> "Occupational Issues of Women Acquiring Higher Education with Special reference to Bundelkhand Region of Uttar Pradesh"</p>
-                <p><strong>Supervisor:</strong> Prof. C.B. Singh, Former Dean Faculty of Arts and Head, Dept. of Banking, Economics and Finance</p>
-            </div>
-
-            <div class="education-item">
-                <h3>UGC-NET (Economics)</h3>
-                <p class="institution">National Eligibility Test</p>
-                <p class="year">2012</p>
-                <p>Qualified for Assistant Professorship and Junior Research Fellowship</p>
-            </div>
-
-            <div class="education-item">
-                <h3>M.A. in Economics</h3>
-                <p class="institution">Bundelkhand University, Jhansi</p>
-                <p class="year">2013</p>
-                <p class="percentage">74.33% - Awarded Gold Medal for Highest Score</p>
-            </div>
-
-            <div class="education-item">
-                <h3>M.Phil in Economics</h3>
-                <p class="institution">Department of Banking, Economics and Finance, Bundelkhand University</p>
-                <p class="year">2009</p>
-                <p class="percentage">81.6% - Highest Score in M.Phil (Economics)</p>
-            </div>
-
-            <div class="education-item">
-                <h3>Masters in Business Economics and Finance (MBEF)</h3>
-                <p class="institution">Bundelkhand University, Jhansi</p>
-                <p class="year">2006</p>
-                <p class="percentage">76.67% - Awarded Silver Medal for Highest Score</p>
-            </div>
-
-            <div class="education-item">
-                <h3>Bachelor of Commerce (B.Com)</h3>
-                <p class="institution">Bundelkhand Degree College, Bundelkhand University</p>
-                <p class="year">Completed</p>
-                <p class="percentage">68.55%</p>
-            </div>
-
-            <div class="education-item">
-                <h3>ISC (Indian School Certificate)</h3>
-                <p class="institution">Saint Francis Convent Inter College, Jhansi</p>
-                <p class="year">Completed</p>
-                <p class="percentage">84.8% in Commerce Stream</p>
-            </div>
-
-            <div class="education-item">
-                <h3>ICSE</h3>
-                <p class="institution">Saint Francis Convent Inter College, Jhansi</p>
-                <p class="year">Completed</p>
-                <p class="percentage">70.67%</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <div class="section-header">
-            <h2 class="section-title">Professional Experience</h2>
-            <p class="section-subtitle">Over 14 years of dedicated teaching and academic leadership</p>
-        </div>
-
-        <div class="experience-grid">
-            <div class="experience-card">
-                <h3>Assistant Professor</h3>
-                <p class="duration">July 2023 - Present</p>
-                <p class="institution">Department of Economics, Christ Church College, Kanpur, U.P.</p>
-                <ul>
-                    <li>Teaching undergraduate and postgraduate courses in Economics</li>
-                    <li>Faculty Advisor for Library Advisory Committee</li>
-                    <li>Member of Student Christian Movement (SCM) Committee</li>
-                    <li>Member of Steering Committee for NAAC- Cycle 2 (Criteria VII)</li>
-                    <li>Faculty Advisor for Women Development and Gender Sensitization Cell</li>
-                    <li>Faculty Advisor for Career Counselling Cell</li>
-                </ul>
-            </div>
-
-            <div class="experience-card">
-                <h3>Assistant Professor</h3>
-                <p class="duration">November 2011 - July 2023 (11+ years)</p>
-                <p class="institution">Department of Banking, Economics and Finance, Bundelkhand University, Jhansi</p>
-                <ul>
-                    <li>Coordinator for B.A. (Hons.) Economics from 2018 to July 2023</li>
-                    <li>Member of Board of Studies (BOS) for all departmental courses</li>
-                    <li>Teaching UG and PG classes in various courses: B.Com (Hons.), B.A. (Hons.) Economics, MBA (BE), MAE, MA (Applied Economics), MBA(BI), M.Com (Finance)</li>
-                    <li>Organized various national and international workshops, seminars, and webinars</li>
-                    <li>Coordinated EcoFin Club activities at departmental and university level</li>
-                    <li>Worked as Evaluation In-Charge for all UG, PG, B.Ed and M.Ed courses at University Level</li>
-                    <li>Served as External Examiner, Paper Setter, and Evaluator for various courses</li>
-                </ul>
-            </div>
-
-            <div class="experience-card">
-                <h3>Teaching Assistant</h3>
-                <p class="duration">November 2009 - November 2011</p>
-                <p class="institution">Department of Banking, Economics and Finance, Bundelkhand University, Jhansi</p>
-                <ul>
-                    <li>Assisted in teaching undergraduate and postgraduate courses</li>
-                    <li>Supported faculty in research and academic activities</li>
-                    <li>Conducted tutorial sessions and student guidance</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Research Section -->
-    <section id="research">
-        <div class="section-header">
-            <h2 class="section-title">Research & Scholarship</h2>
-            <p class="section-subtitle">Advancing knowledge in economics and women's empowerment</p>
-        </div>
-
-        <div class="research-areas">
-            <div class="research-card">
-                <div class="research-icon">📊</div>
-                <h3>Women Empowerment</h3>
-                <p>Focused research on occupational issues, labor force participation, and economic empowerment of women, particularly in the Bundelkhand region of Uttar Pradesh.</p>
-            </div>
-
-            <div class="research-card">
-                <div class="research-icon">🎓</div>
-                <h3>Higher Education</h3>
-                <p>Analysis of Gender Parity Index (GPI), Gross Enrolment Rate (GER), and educational accessibility in backward regions of India.</p>
-            </div>
-
-            <div class="research-card">
-                <div class="research-icon">💼</div>
-                <h3>Labor Economics</h3>
-                <p>Investigation of female labor force participation using Goldin's U-shaped hypothesis and analysis of occupational choice factors.</p>
-            </div>
-
-            <div class="research-card">
-                <div class="research-icon">🌍</div>
-                <h3>Regional Development</h3>
-                <p>Economic development studies focused on the Bundelkhand region, examining health infrastructure, educational institutions, and social issues.</p>
-            </div>
-        </div>
-
-        <!-- PhD Research Highlight -->
-        <div class="phd-highlight">
-            <h3>Doctoral Research Highlights</h3>
-            <p class="thesis-title">"Occupational Issues of Women Acquiring Higher Education with Special reference to Bundelkhand Region of Uttar Pradesh"</p>
-            
-            <p>This comprehensive study examined occupational issues faced by women pursuing higher education in the Bundelkhand region. The research involved two primary groups: working women and students acquiring higher education across all 7 districts of the Bundelkhand Region of Uttar Pradesh.</p>
-
-            <p><strong>Key Research Components:</strong></p>
-            <ul style="list-style: disc; padding-left: 2rem; margin-bottom: 1.5rem;">
-                <li>Comprehensive analysis of Higher Education scenario across all 7 districts of Bundelkhand Region</li>
-                <li>Calculation of institutional availability and Gender Parity Index (GPI) in Higher Education</li>
-                <li>Analysis of Gross Enrolment Rate (GER) for women in the region</li>
-                <li>Examination of females' preference towards three categories of occupations</li>
-                <li>Identification of factors affecting occupational choice through Principal Component Analysis (PCA) technique</li>
-                <li>Investigation of female Labor Force Participation Rate (LFPR) through Goldin's U-shaped hypothesis approach</li>
-                <li>Development of wave-like pattern trend in Female LFPR</li>
-            </ul>
-
-            <div class="phd-details">
-                <div class="phd-detail-item">
-                    <strong>University:</strong>
-                    <span>Bundelkhand University, Jhansi</span>
-                </div>
-                <div class="phd-detail-item">
-                    <strong>Year:</strong>
-                    <span>2019</span>
-                </div>
-                <div class="phd-detail-item">
-                    <strong>Supervisor:</strong>
-                    <span>Prof. C.B. Singh</span>
-                </div>
-                <div class="phd-detail-item">
-                    <strong>Recognition:</strong>
-                    <span>Work on Gender Inequality Index appreciated in 2013 UPUEA conference</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Research Guidance -->
-        <div class="phd-highlight" style="margin-top: 2rem;">
-            <h3>Research Guidance & Supervision</h3>
-            <div class="phd-details">
-                <div class="phd-detail-item">
-                    <strong>Status:</strong>
-                    <span>Approved Ph.D Research Guide in Economics at Bundelkhand University since 2021</span>
-                </div>
-                <div class="phd-detail-item">
-                    <strong>Current Scholars:</strong>
-                    <span>Supervising 03 Ph.D Research Scholars at Bundelkhand University</span>
-                </div>
-                <div class="phd-detail-item">
-                    <strong>IGNOU:</strong>
-                    <span>Approved project guide for M.A. (Economics) scholar</span>
-                </div>
-                <div class="phd-detail-item">
-                    <strong>UG/PG Projects:</strong>
-                    <span>Annual guidance for B.Com Hons., M.Com (Finance), MAE, MBA (Finance) dissertations and projects</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications">
-        <div class="section-header">
-            <h2 class="section-title">Publications</h2>
-            <p class="section-subtitle">Contributing to academic literature through rigorous research</p>
-        </div>
-
-        <div class="publication-stats">
-            <div class="pub-stat">
-                <span class="pub-stat-number">14</span>
-                <p class="pub-stat-label">Journal Publications</p>
-            </div>
-            <div class="pub-stat">
-                <span class="pub-stat-number">7</span>
-                <p class="pub-stat-label">Book Chapters</p>
-            </div>
-            <div class="pub-stat">
-                <span class="pub-stat-number">22</span>
-                <p class="pub-stat-label">Total Publications</p>
-            </div>
-        </div>
-
-        <div class="publications-list">
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--primary-burgundy); margin-bottom: 2rem; text-align: center;">Selected Publications</h3>
-
-            <div class="publication-item">
-                <p class="authors">Chaudhary, N., & Lall, A. J.</p>
-                <p class="title">Assessing Perceived Risk in Consumers Preference of Street Food in Jhansi City of U.P.</p>
-                <p class="journal">International Journal of Creative Research Thought (IJCRT)<span class="year">2023</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Dubey, A., & Lall, A. J.</p>
-                <p class="title">An Analysis of India- South Korea Trade Relation</p>
-                <p class="journal">International Journal of Humanities Social Science and Management (IJHSSM)<span class="year">2023</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, A. J., & Mishra, S.</p>
-                <p class="title">Global Presentation of Insurance Penetration and Density in context of India and BRICS Nations</p>
-                <p class="journal">International Journal of Innovative Research in Technology<span class="year">2023</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, A. J.</p>
-                <p class="title">A Review of Status and Rights of Acid Attack Victims in India</p>
-                <p class="journal">International Journal of Creative Research Thoughts (IJCRT)<span class="year">2023</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, A. J., & Singh, A.</p>
-                <p class="title">Blogging as a New Era of Digital Entrepreneurship: A case study of Young Bloggers from Jhansi, U.P.</p>
-                <p class="journal">In: Entrepreneurship Culture & Economic Growth (Redvick Books)<span class="year">2022</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">C.B.Singh, & Lall, A. J.</p>
-                <p class="title">Holistic Approach of Economic Development of Uttar Pradesh</p>
-                <p class="journal">In: A $5 Trillion Economy Of India: Challenges and Strategies<span class="year">2021</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, A. J.</p>
-                <p class="title">An Assessment of Parity in Higher Education in Bundelkhand Region of Uttar Pradesh</p>
-                <p class="journal">Journal of Emerging Technologies and Innovative Research (JETIR)<span class="year">2019</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, A. J.</p>
-                <p class="title">Female Labour Force Participation With Respect to U Shaped Hypothesis and its Association with Female Gross Enrolment Ratio in Higher Education in India</p>
-                <p class="journal">Socio-Economic Perspectives<span class="year">2019</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C. B., & Lall, A. J.</p>
-                <p class="title">Social Inclusion of Women Entrepreneurs in Informal Sector of Uttar Pradesh</p>
-                <p class="journal">Business Ethics and Leadership<span class="year">2018</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">Socio Economic Development of Tribals in India</p>
-                <p class="journal">In: Issues in Tribal Development (Gita Printers)<span class="year">2017</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">Women Empowerment through Livelihood Security in Bundelkhand Region of Uttar Pradesh</p>
-                <p class="journal">In: Women Entrepreneurship in India: Potential and Prospects (Kunal Books)<span class="year">2016</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., Agarwal, P., & Lall, A. J.</p>
-                <p class="title">Gender Inequality in Education in Uttar Pradesh of India</p>
-                <p class="journal">UPUEA Economic Journal<span class="year">2016</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., Ansari, D. M., Lall, A. J., & Kamboj, R. K.</p>
-                <p class="title">Status and Growth of Higher Education Institutions in the Rainbow Districts of Bundelkhand Region of U.P.</p>
-                <p class="journal">Planning of Social Research<span class="year">2016</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">A Comparative Study of Hard Skills among Educated Adolescent Girls and Young Women in Jhansi City of U.P.</p>
-                <p class="journal">UPUEA 12th Annual Conference<span class="year">2016</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">A Micro Study on Women Domestic Workers in Informal Sector of Jhansi City of Uttar Pradesh</p>
-                <p class="journal">Journal of Institute of Environment and Management<span class="year">2014</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, J. A., & Mishra, S.</p>
-                <p class="title">Violence Against Women in India</p>
-                <p class="journal">In: Empowerment of Women: Programmes, Policies, Issues and Challenges (Shree Publishers)<span class="year">2013</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">Gender Inequality in India with special reference to Uttar Pradesh, Uttarakhand and Kerala</p>
-                <p class="journal">UPUEA Economic Journal<span class="year">2013</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Agarwal, P., & Lall, A. J.</p>
-                <p class="title">Trends of FDI in India since Global Financial Meltdown</p>
-                <p class="journal">UPUEA Economic Journal<span class="year">2013</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Mishra, S., & Lall, A. J.</p>
-                <p class="title">Trend of Gross Domestic Savings with Reference to Indian Scenario</p>
-                <p class="journal">In: Saving in India: Trends and Prospects (Radha Publications)<span class="year">2013</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">Status and Role of Educational Institutions in Economic Development of Bundelkhand Region of U.P.</p>
-                <p class="journal">UPUEA 8th Annual Conference<span class="year">2012</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Singh, C., & Lall, A. J.</p>
-                <p class="title">Status of Rural Health Infrastructure in Economic Development of Bundelkhand Region of Uttar Pradesh</p>
-                <p class="journal">National Conference of Rural Development, IEF, Bundelkhand University<span class="year">2012</span></p>
-            </div>
-
-            <div class="publication-item">
-                <p class="authors">Lall, A. J., & Mishra, S.</p>
-                <p class="title">Fortitude of Educational Sector in Suppressing the Global Financial Catastrophe</p>
-                <p class="journal">National Seminar, Institute of Economics and Finance, Bundelkhand University<span class="year">2011</span></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Awards Section -->
-    <section id="awards">
-        <div class="section-header">
-            <h2 class="section-title">Awards & Recognition</h2>
-            <p class="section-subtitle">Excellence acknowledged through prestigious awards</p>
-        </div>
-
-        <div class="awards-grid">
-            <div class="award-card">
-                <div class="award-icon">🥇</div>
-                <h3>Gold Medal - M.A. Economics</h3>
-                <p>Awarded for achieving the highest score in Master of Arts (Economics) from Bundelkhand University</p>
-                <span class="award-year">2013</span>
-            </div>
-
-            <div class="award-card">
-                <div class="award-icon">🥈</div>
-                <h3>Silver Medal - MBEF</h3>
-                <p>Recognized for highest score in Masters of Business Economics and Finance program</p>
-                <span class="award-year">2006</span>
-            </div>
-
-            <div class="award-card">
-                <div class="award-icon">📄</div>
-                <h3>Best Paper Award</h3>
-                <p>Presented by Uttar Pradesh – Uttaranchal Economic Association for outstanding research work on Gender Inequality Index</p>
-                <span class="award-year">2013</span>
-            </div>
-
-            <div class="award-card">
-                <div class="award-icon">♟️</div>
-                <h3>Silver Medal - Chess</h3>
-                <p>Awarded in Inter Faculty Sports Meet in Chess organized by Bundelkhand University</p>
-                <span class="award-year">2017-18</span>
-            </div>
-
-            <div class="award-card">
-                <div class="award-icon">🎓</div>
-                <h3>Highest Score M.Phil</h3>
-                <p>Achieved the highest score in M.Phil (Economics) program at Bundelkhand University</p>
-                <span class="award-year">2009</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Academic Activities -->
-    <section id="activities">
-        <div class="section-header">
-            <h2 class="section-title">Academic Activities & Leadership</h2>
-            <p class="section-subtitle">Active participation in academic and administrative roles</p>
-        </div>
-
-        <div class="activities-grid">
-            <div class="activity-category">
-                <h3>Professional Development</h3>
-                <ul>
-                    <li><strong>ICSSR Workshop:</strong> 10 days on Research Methodology, Bundelkhand University</li>
-                    <li><strong>Faculty Development Programme:</strong> 7 days organised by Bundelkhand University</li>
-                    <li><strong>Guru Dakshta Programme:</strong> One month Faculty Induction from UGC HRDC, University of Lucknow</li>
-                    <li><strong>Refresher Course:</strong> 15 days on Advances in Research Methodology, UGC HRDC, University of Allahabad</li>
-                    <li><strong>FDP on MOOCs:</strong> 7 days online on MOOCs & Online Education, UGC-HRDC, Jai Narain Vyas University</li>
-                    <li><strong>Advanced Analytics FDP:</strong> One week online on Basic to Advanced Quantitative Data Analytics, Human Behavtics Pvt Ltd</li>
-                </ul>
-            </div>
-
-            <div class="activity-category">
-                <h3>Events Organized</h3>
-                <ul>
-                    <li><strong>International Summit:</strong> Co-ordinator for 3 days International Summit on Business, Finance and Management (27-29 March 2023) in collaboration with Veni Creator Christian University, Florida and MIT Square, London</li>
-                    <li><strong>Soil & Water Conservation Workshop:</strong> Organizing Secretary of 7 days workshop, Institute of Economics and Finance, Bundelkhand University (5-11 November 2022)</li>
-                    <li><strong>G-20 Debate Competition:</strong> Event co-ordinator, organized by Bundelkhand University G-20 Team (7 January 2023)</li>
-                    <li><strong>Induction Program:</strong> Co-ordinator for Two Days Induction Program in Department of Banking, Economics and Finance</li>
-                    <li><strong>KALRAV-2019:</strong> Event coordinator (Dance) for university cultural festival</li>
-                </ul>
-            </div>
-
-            <div class="activity-category">
-                <h3>Administrative Responsibilities</h3>
-                <ul>
-                    <li>Member of RAISE Centre of Excellence, Institute of Economics and Finance, Bundelkhand University (powered by MIT Square, London)</li>
-                    <li>Member of Bundelkhand University G-20 Committee</li>
-                    <li>Co-ordinator of EcoFin club at university level</li>
-                    <li>Member In-charge of Team handling Confidential work of University regarding coding, grievance, maintenance of Evaluated answer booklets</li>
-                    <li>Team member for career counselling of students at university level</li>
-                </ul>
-            </div>
-
-            <div class="activity-category">
-                <h3>Guest Lectures & Webinars</h3>
-                <ul>
-                    <li><strong>International Webinar:</strong> Invited Speaker on 'What are the skills needed for 21st century Teachers?' organised by Global Edu-Leaders Forum</li>
-                    <li>Participated and presented papers in various national and international seminars and conferences</li>
-                    <li>Conducted extra classes for students for building competitive exam capacity</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Teaching Philosophy -->
-    <section id="teaching">
-        <div class="section-header">
-            <h2 class="section-title">Teaching Philosophy & Innovation</h2>
-            <p class="section-subtitle">Creating engaging and effective learning experiences</p>
-        </div>
-
-        <div class="teaching-content">
-            <div class="teaching-box">
-                <h3>Innovative Teaching Initiatives</h3>
-                <ul>
-                    <li>Blending classroom teaching with practical learning experiences</li>
-                    <li>Planning field visits for hands-on knowledge acquisition</li>
-                    <li>PPT presentations for enhancing digital skills</li>
-                    <li>Group discussions to encourage student participation and critical thinking</li>
-                    <li>Relating current affairs to subject matter for real-world application</li>
-                    <li>Organizing quizzes, debates, and extempore sessions for communication skills development</li>
-                    <li>Analytical assignments for independent assessment and critical evaluation</li>
-                    <li>Utilizing online platforms (Google Meet, Zoom) for 21st-century learning</li>
-                </ul>
-            </div>
-
-            <div class="teaching-box">
-                <h3>Courses Taught</h3>
-                <ul>
-                    <li>B.Com (Honours) - Economics</li>
-                    <li>B.A. (Honours) Economics</li>
-                    <li>M.A. Economics & M.A. Applied Economics</li>
-                    <li>MBA (Business Economics)</li>
-                    <li>MBA (Business Intelligence)</li>
-                    <li>M.Com (Finance)</li>
-                    <li>M.Sc. (Agricultural Economics)</li>
-                    <li>M.A. (Home Science) - Economics component</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Memberships -->
-    <section id="memberships">
-        <div class="section-header">
-            <h2 class="section-title">Professional Memberships</h2>
-            <p class="section-subtitle">Active engagement in professional and academic organizations</p>
-        </div>
-
-        <div class="membership-cards">
-            <div class="membership-card">
-                <h3>Indian Economic Association (IEA)</h3>
-                <p>Life time member of India's premier professional organization for economists, promoting economic research and policy discourse</p>
-                <span class="membership-badge">Life Member</span>
-            </div>
-
-            <div class="membership-card">
-                <h3>Uttar Pradesh - Uttaranchal Economic Association (UPUEA)</h3>
-                <p>Life time member contributing to regional economic research and development initiatives</p>
-                <span class="membership-badge">Life Member</span>
-            </div>
-
-            <div class="membership-card">
-                <h3>WSSUDHA Foundation</h3>
-                <p>Life time Membership and currently serving as <strong>Treasurer</strong>. World Social Science and Human Development Association - a collective effort for promoting academia at global level through collaborative initiatives</p>
-                <span class="membership-badge">Treasurer & Editor</span>
-            </div>
-        </div>
-
-        <div style="background: white; padding: 3rem; border-radius: 12px; margin-top: 3rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--primary-burgundy); margin-bottom: 1.5rem;">WSSUDHA Foundation - Social Responsibility</h3>
-            <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-dark); margin-bottom: 1rem;">As an organizing member of WSSUDHA Foundation (World Social Science and Human Development Association), Dr. Lall contributes to a collective effort for promoting academia at global level. The foundation brings together professors and academicians from Brazil, Indonesia, Sri Lanka, and other countries for disseminating knowledge and exchanging ideas through webinars and collaborative research.</p>
-            <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-dark);"><strong>Current Role:</strong> Treasurer and Editor for WSSUDHA organisation, which is in its inception stage and aims at working for the benefit of society through collaborative initiatives at International, National and Regional levels with core concept of human and societal development.</p>
-        </div>
-    </section>
-
-    <!-- Vision Section -->
-    <section id="vision">
-        <div class="section-header">
-            <h2 class="section-title">Vision for the Future</h2>
-            <p class="section-subtitle">Strategic roadmap for teaching excellence and research advancement</p>
-        </div>
-
-        <div class="vision-grid">
-            <div class="vision-box">
-                <h3>Teaching & Research Roadmap (Next 5 Years)</h3>
-                <ul>
-                    <li>Adopting a more learner-centric approach through digital platforms and adaptive learning methodologies</li>
-                    <li>Making students develop analytical and critical behavior through research-inclusive projects and field-based assignments</li>
-                    <li>Inculcating sustainable use of resources and environmental awareness among students</li>
-                    <li>Blending cultural and moral values with 21st-century learning skills</li>
-                    <li>Increasing research base through working on current data analysis tools and advanced methodologies</li>
-                    <li>Expanding publication portfolio in high-impact journals</li>
-                    <li>Developing interdisciplinary research collaborations</li>
-                </ul>
-            </div>
-
-            <div class="vision-box">
-                <h3>Departmental Vision (Next 5 Years)</h3>
-                <ul>
-                    <li>Making learning more adaptable and student-friendly through innovative pedagogical approaches</li>
-                    <li>Organizing more workshops, seminars, and conferences for knowledge enhancement</li>
-                    <li>Creating a research-oriented learning approach in the department</li>
-                    <li>Working on sponsored research projects for departmental growth</li>
-                    <li>Building more ICT-enabled infrastructure for modern learning environments</li>
-                    <li>Making more collaborations with national and international organizations for exchange of ideas and resources</li>
-                    <li>Establishing centers of excellence in women's studies and regional economics</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="section-header">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Connect for research collaboration, academic consultation, or inquiries</p>
-        </div>
-
-        <div class="contact-content">
-            <div class="contact-info">
-                <h3>Contact Information</h3>
-                
-                <div class="contact-item">
-                    <div class="contact-icon">📧</div>
-                    <div class="contact-details">
-                        <h4>Email</h4>
-                        <p><a href="mailto:ankita.braganza@yahoo.co.in">ankita.braganza@yahoo.co.in</a></p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">📱</div>
-                    <div class="contact-details">
-                        <h4>Phone</h4>
-                        <p>+91 7355390376</p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">🏛️</div>
-                    <div class="contact-details">
-                        <h4>Office Address</h4>
-                        <p>Department of Economics<br>
-                        Christ Church College<br>
-                        Kanpur, Uttar Pradesh<br>
-                        India</p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">🆔</div>
-                    <div class="contact-details">
-                        <h4>E-HRMS ID</h4>
-                        <p>1652639</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="resources-box">
-                <h3>Academic Resources</h3>
-                
-                <a href="https://christchurchcollege.ac.in/" class="resource-link" target="_blank">
-                    <strong>Christ Church College, Kanpur</strong>
-                    Official College Website
-                </a>
-
-                <a href="https://www.researchgate.net/profile/Ankita-Lall" class="resource-link" target="_blank">
-                    <strong>ResearchGate Profile</strong>
-                    View research publications and citations
-                </a>
-
-                <a href="https://independent.academia.edu/AnkitaLall" class="resource-link" target="_blank">
-                    <strong>Academia.edu Profile</strong>
-                    Access research papers and academic work
-                </a>
-
-                <a href="https://drive.google.com/file/d/14PyBRO8Fst39-CkaUD5tvUN1X3c2r6YW/view" class="resource-link" target="_blank">
-                    <strong>Download Full CV</strong>
-                    Comprehensive curriculum vitae
-                </a>
-
-                <p style="margin-top: 2rem; opacity: 0.9; font-size: 0.95rem; line-height: 1.6;">For research collaborations, PhD supervision inquiries, or academic consultations, please feel free to reach out via email or phone.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Dr. Ankita Jasmine Lall. All rights reserved.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Assistant Professor of Economics | Christ Church College, Kanpur</p>
-    </footer>
-
-    <script>
-        // Navbar scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all sections for fade-in effect
-        document.querySelectorAll('section').forEach(section => {
-            section.classList.add('fade-in');
-            observer.observe(section);
-        });
-    </script>
+
+<nav>
+<div class="nav-logo">
+Dr. <span>Ankita Jasmine Lall</span>
+</div>
+<div class="nav-links">
+<a href="#about" class="active">About</a>
+<a href="#education">Education</a>
+<a href="#experience">Experience</a>
+<a href="#research">Research</a>
+<a href="#publications">Publications</a>
+<a href="#awards">Awards</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<div class="profile-img-container">
+<img src="https://0.academia-photos.com/251692904/105084276/94280042/s200_dr._ankita_jasmine.lall.jpeg" alt="Dr. Ankita Jasmine Lall" class="profile-img">
+</div>
+
+<h1>Dr. Ankita Jasmine Lall</h1>
+<h2>Assistant Professor of Economics | Researcher | Educator</h2>
+
+<div class="hero-badges">
+<span class="badge">🥇 Gold Medalist M.A. Economics</span>
+<span class="badge">🥈 Silver Medalist MBEF</span>
+<span class="badge">🎓 Ph.D. Economics</span>
+<span class="badge">✅ UGC-NET Qualified</span>
+</div>
+
+<p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+Dedicated to advancing economic research, empowering women, and fostering sustainable development through excellence in teaching and scholarship.
+</p>
+
+<div class="cta-group">
+<a href="#research" class="btn btn-primary">View Research</a>
+<a href="#publications" class="btn btn-outline">Publications</a>
+<a href="https://drive.google.com/file/d/14PyBRO8Fst39-CkaUD5tvUN1X3c2r6YW/view" target="_blank" class="btn btn-outline">Download CV</a>
+</div>
+</div>
+</section>
+
+<div class="stats-container">
+<div class="stat-card">
+<div class="stat-icon">📚</div>
+<span class="stat-number">14+</span>
+<span class="stat-label">Years Experience</span>
+</div>
+<div class="stat-card">
+<div class="stat-icon">📝</div>
+<span class="stat-number">22</span>
+<span class="stat-label">Publications</span>
+</div>
+<div class="stat-card">
+<div class="stat-icon">🎓</div>
+<span class="stat-number">03</span>
+<span class="stat-label">PhD Scholars</span>
+</div>
+<div class="stat-card">
+<div class="stat-icon">🏆</div>
+<span class="stat-number">05</span>
+<span class="stat-label">Major Awards</span>
+</div>
+</div>
+
+<section id="about">
+<div class="section-header">
+<h2>About Me</h2>
+<p>Committed to excellence in economic research, teaching innovation, and women's empowerment</p>
+</div>
+
+<div class="about-grid">
+<div>
+<div class="card">
+<h3>💡 Professional Profile</h3>
+<p>Dr. Ankita Jasmine Lall is a distinguished Assistant Professor in the Department of Economics at <strong>Christ Church College, Kanpur</strong>, where she has been contributing to academic excellence since July 2023. With an impressive academic background and <strong>14 years of teaching experience</strong>, she has established herself as a prominent researcher in the fields of Economics and Women Empowerment.</p>
+<p>Her academic journey is marked by exceptional achievements, including a <strong>Gold Medal for M.A. (Economics)</strong> and a <strong>Silver Medal for MBEF</strong>, both for achieving the highest scores. She is a <strong>UGC-NET qualified</strong> scholar and has completed her Ph.D. focused on "Occupational Issues of Women Acquiring Higher Education with Special reference to Bundelkhand Region of Uttar Pradesh."</p>
+<p>Dr. Lall's research expertise encompasses Gender Inequality Index calculation, women's labor force participation, and educational accessibility in backward regions. She has been an <strong>approved Ph.D. Research Guide since 2021</strong> and currently supervises three doctoral scholars at Bundelkhand University.</p>
+</div>
+
+<div class="card">
+<h3>🎯 Areas of Expertise</h3>
+<ul class="list-check">
+<li><strong>Economics & Development Studies:</strong> Comprehensive understanding of economic theories and regional development</li>
+<li><strong>Women Empowerment & Gender Studies:</strong> Specialized research in gender inequality and women's occupational issues</li>
+<li><strong>Higher Education Policy:</strong> Analysis of educational accessibility and gender parity</li>
+<li><strong>Labor Economics:</strong> Female labor force participation and occupational choice factors</li>
+<li><strong>Regional Economic Development:</strong> Focus on Bundelkhand region's socio-economic challenges</li>
+<li><strong>Research Methodology:</strong> Advanced quantitative and qualitative data analysis</li>
+<li><strong>Business Economics & Finance:</strong> Corporate economics and financial management</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>💻 Innovative Teaching Initiatives</h3>
+<p>Committed to 21st-century teaching excellence through:</p>
+<ul class="list-check">
+<li><strong>Blended Learning:</strong> Integrating classroom teaching with practical field visits and real-world applications</li>
+<li><strong>Digital Empowerment:</strong> Utilizing PPT presentations and online platforms (Google Meet, Zoom) for enhanced digital literacy</li>
+<li><strong>Interactive Pedagogy:</strong> Group discussions, debates, quizzes, and extempore sessions for communication skills development</li>
+<li><strong>Current Affairs Integration:</strong> Connecting economic theories with contemporary events for better aptitude</li>
+<li><strong>Research-Based Learning:</strong> Analytical assignments encouraging independent assessment and critical thinking</li>
+<li><strong>Sustainable Development Focus:</strong> Inculcating environmental awareness and sustainable resource management</li>
+</ul>
+</div>
+</div>
+
+<div>
+<div class="card" style="border-left-color: var(--primary); background: linear-gradient(135deg, var(--primary), #163b6b); color: white;">
+<h3 style="color: var(--secondary);">🌍 Social Responsibility</h3>
+<p style="color: rgba(255,255,255,0.9);"><strong>Treasurer & Editor</strong></p>
+<p style="color: rgba(255,255,255,0.9);"><strong>WSSUDHA Foundation</strong></p>
+<p style="color: rgba(255,255,255,0.9);">World Social Science and Human Development Association - Working for societal development and promoting academia globally through international collaborations with professors and academicians from Brazil, Indonesia, Sri Lanka, and other countries.</p>
+<p style="color: rgba(255,255,255,0.9); margin-top: 1rem;">Organizing webinars, knowledge dissemination programs, and collaborative research initiatives for human and societal development at International, National, and Regional levels.</p>
+</div>
+
+<div class="card" style="border-left-color: var(--secondary);">
+<h3>📞 Quick Contact</h3>
+<p><strong>Email:</strong> ankita.braganza@yahoo.co.in</p>
+<p><strong>Phone:</strong> +91 7355390376</p>
+<p><strong>Office:</strong> Department of Economics<br>Christ Church College, Kanpur</p>
+<p><strong>E-HRMS ID:</strong> 1652639</p>
+</div>
+
+<div class="card">
+<h3>🎖️ Professional Memberships</h3>
+<ul class="list-check">
+<li><strong>Indian Economic Association (IEA)</strong> - Life Member</li>
+<li><strong>Uttar Pradesh-Uttaranchal Economic Association (UPUEA)</strong> - Life Member</li>
+<li><strong>WSSUDHA Foundation</strong> - Treasurer & Editor</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="education" style="background: white;">
+<div class="section-header">
+<h2>Educational Qualifications</h2>
+<p>A distinguished academic journey marked by excellence and meritorious achievements</p>
+</div>
+
+<div class="timeline-section">
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">2019</span>
+<h4>Ph.D. in Economics</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: #555; margin-top: 1rem;"><strong>Thesis:</strong> "Occupational Issues of Women Acquiring Higher Education with Special reference to Bundelkhand Region of Uttar Pradesh"</p>
+<p style="color: #555;"><strong>Supervisor:</strong> Prof. C.B. Singh, Former Dean Faculty of Arts</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">2013</span>
+<h4>M.A. in Economics 🥇</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: #555; margin-top: 1rem;"><strong>Achievement:</strong> Gold Medal for Highest Score</p>
+<p style="color: var(--primary); font-weight: 600;">Percentage: 74.33%</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">2012</span>
+<h4>UGC-NET Economics ✅</h4>
+<p class="institution">National Eligibility Test</p>
+<p style="color: #555; margin-top: 1rem;">Qualified for Assistant Professorship and Junior Research Fellowship</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">2009</span>
+<h4>M.Phil in Economics</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: var(--primary); font-weight: 600;">Percentage: 81.6% - Highest Score</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">2006</span>
+<h4>MBEF 🥈</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: #555; margin-top: 1rem;"><strong>Achievement:</strong> Silver Medal for Highest Score</p>
+<p style="color: var(--primary); font-weight: 600;">Percentage: 76.67%</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">Completed</span>
+<h4>Bachelor of Commerce</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: var(--primary); font-weight: 600;">Percentage: 68.55%</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">Completed</span>
+<h4>ISC (Class XII)</h4>
+<p class="institution">Saint Francis Convent Inter College, Jhansi</p>
+<p style="color: var(--primary); font-weight: 600;">Percentage: 84.8% in Commerce Stream</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">Completed</span>
+<h4>ICSE (Class X)</h4>
+<p class="institution">Saint Francis Convent Inter College, Jhansi</p>
+<p style="color: var(--primary); font-weight: 600;">Percentage: 70.67%</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience">
+<div class="section-header">
+<h2>Professional Experience</h2>
+<p>Over 14 years of dedicated teaching, research, and academic leadership</p>
+</div>
+
+<div class="timeline-section">
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">July 2023 - Present</span>
+<h4>Assistant Professor</h4>
+<p class="institution">Christ Church College, Kanpur, U.P.</p>
+<p style="color: #555; margin-top: 1rem; margin-bottom: 1rem;">Department of Economics</p>
+<ul class="list-check">
+<li>Teaching undergraduate and postgraduate courses in Economics</li>
+<li>Faculty Advisor for Library Advisory Committee</li>
+<li>Member of Student Christian Movement (SCM) Committee</li>
+<li>Member of Steering Committee for NAAC-Cycle 2 (Criteria VII)</li>
+<li>Faculty Advisor for Women Development and Gender Sensitization Cell</li>
+<li>Faculty Advisor for Career Counselling Cell</li>
+</ul>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">November 2011 - July 2023</span>
+<h4>Assistant Professor</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: #555; margin-top: 1rem; margin-bottom: 1rem;">Department of Banking, Economics and Finance</p>
+<ul class="list-check">
+<li><strong>Coordinator:</strong> B.A. (Hons.) Economics from 2018 to July 2023</li>
+<li><strong>Board Member:</strong> Member of Board of Studies (BOS) for all departmental courses</li>
+<li><strong>Teaching:</strong> UG and PG classes in B.Com (Hons.), B.A. (Hons.) Economics, MBA, MAE, M.Com</li>
+<li><strong>Research Guidance:</strong> Approved Ph.D. Guide since 2021, supervising 3 scholars</li>
+<li><strong>Administration:</strong> Evaluation In-Charge for all UG, PG, B.Ed and M.Ed courses</li>
+<li><strong>Events:</strong> Organized international summits, workshops, and conferences</li>
+<li><strong>EcoFin Club:</strong> Coordinator at departmental and university level</li>
+</ul>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<span class="date-badge">November 2009 - November 2011</span>
+<h4>Teaching Assistant</h4>
+<p class="institution">Bundelkhand University, Jhansi</p>
+<p style="color: #555; margin-top: 1rem; margin-bottom: 1rem;">Department of Banking, Economics and Finance</p>
+<ul class="list-check">
+<li>Assisted in teaching undergraduate and postgraduate courses</li>
+<li>Supported faculty in research and academic activities</li>
+<li>Conducted tutorial sessions and student guidance</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 4rem;">
+<h3 style="text-align: center; font-size: 2rem; color: var(--primary); margin-bottom: 3rem;">Courses Taught</h3>
+<div class="research-grid">
+<div class="card" style="text-align: center; border-left: none; border-top: 4px solid var(--secondary);">
+<h4 style="color: var(--primary); margin-bottom: 1rem;">Undergraduate</h4>
+<ul style="color: #666; line-height: 2;">
+<li>B.Com (Honours)</li>
+<li>B.A. (Honours) Economics</li>
+</ul>
+</div>
+<div class="card" style="text-align: center; border-left: none; border-top: 4px solid var(--secondary);">
+<h4 style="color: var(--primary); margin-bottom: 1rem;">Postgraduate</h4>
+<ul style="color: #666; line-height: 2;">
+<li>M.A. Economics</li>
+<li>M.A. Applied Economics</li>
+<li>M.Com (Finance)</li>
+</ul>
+</div>
+<div class="card" style="text-align: center; border-left: none; border-top: 4px solid var(--secondary);">
+<h4 style="color: var(--primary); margin-bottom: 1rem;">Professional</h4>
+<ul style="color: #666; line-height: 2;">
+<li>MBA (Business Economics)</li>
+<li>MBA (Business Intelligence)</li>
+<li>M.Sc. Agricultural Economics</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="research" style="background: white;">
+<div class="section-header">
+<h2>Research & Scholarship</h2>
+<p>Advancing knowledge in economics, women's empowerment, and regional development</p>
+</div>
+
+<div class="research-grid">
+<div class="card" style="border-left: none; border-top: 4px solid var(--primary); text-align: center;">
+<div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+<h3>Women Empowerment</h3>
+<p>Focused research on occupational issues, labor force participation, and economic empowerment of women in the Bundelkhand region</p>
+</div>
+
+<div class="card" style="border-left: none; border-top: 4px solid var(--primary); text-align: center;">
+<div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+<h3>Higher Education</h3>
+<p>Analysis of Gender Parity Index (GPI), Gross Enrolment Rate (GER), and educational accessibility in backward regions</p>
+</div>
+
+<div class="card" style="border-left: none; border-top: 4px solid var(--primary); text-align: center;">
+<div style="font-size: 3rem; margin-bottom: 1rem;">💼</div>
+<h3>Labor Economics</h3>
+<p>Investigation of female labor force participation using Goldin's U-shaped hypothesis and occupational choice analysis</p>
+</div>
+
+<div class="card" style="border-left: none; border-top: 4px solid var(--primary); text-align: center;">
+<div style="font-size: 3rem; margin-bottom: 1rem;">🌍</div>
+<h3>Regional Development</h3>
+<p>Economic development studies focused on Bundelkhand region's health infrastructure, education, and social issues</p>
+</div>
+</div>
+
+<div class="phd-highlight">
+<h3>Doctoral Research Highlights</h3>
+<p class="thesis-title">"Occupational Issues of Women Acquiring Higher Education with Special reference to Bundelkhand Region of Uttar Pradesh"</p>
+
+<p>This comprehensive study examined occupational issues faced by women pursuing higher education in the Bundelkhand region. The research involved two primary groups: working women and students acquiring higher education across all 7 districts of the Bundelkhand Region of Uttar Pradesh.</p>
+
+<p style="margin-top: 1.5rem;"><strong style="color: var(--primary);">Key Research Components:</strong></p>
+<ul class="list-check" style="margin-top: 1rem;">
+<li>Comprehensive analysis of Higher Education scenario across all 7 districts of Bundelkhand Region</li>
+<li>Calculation of institutional availability and Gender Parity Index (GPI) in Higher Education</li>
+<li>Analysis of Gross Enrolment Rate (GER) for women in the region</li>
+<li>Examination of females' preference towards three categories of occupations</li>
+<li>Identification of factors affecting occupational choice through Principal Component Analysis (PCA) technique</li>
+<li>Investigation of female Labor Force Participation Rate (LFPR) through Goldin's U-shaped hypothesis approach</li>
+<li>Development of wave-like pattern trend in Female LFPR</li>
+</ul>
+
+<div class="phd-details">
+<div class="phd-detail-item">
+<strong>University</strong>
+<span>Bundelkhand University, Jhansi</span>
+</div>
+<div class="phd-detail-item">
+<strong>Year of Completion</strong>
+<span>2019</span>
+</div>
+<div class="phd-detail-item">
+<strong>Supervisor</strong>
+<span>Prof. C.B. Singh, Former Dean Faculty of Arts and Head, Dept. of Banking, Economics and Finance</span>
+</div>
+<div class="phd-detail-item">
+<strong>Recognition</strong>
+<span>Work on Gender Inequality Index appreciated in 2013 UPUEA conference at Faizabad</span>
+</div>
+</div>
+</div>
+
+<div class="phd-highlight">
+<h3>Research Guidance & Supervision</h3>
+<div class="phd-details">
+<div class="phd-detail-item">
+<strong>Ph.D. Research Guide</strong>
+<span>Approved at Bundelkhand University since 2021</span>
+</div>
+<div class="phd-detail-item">
+<strong>Current Doctoral Scholars</strong>
+<span>Supervising 03 Ph.D. Research Scholars at Bundelkhand University</span>
+</div>
+<div class="phd-detail-item">
+<strong>IGNOU Project Guide</strong>
+<span>Approved for M.A. (Economics) scholar</span>
+</div>
+<div class="phd-detail-item">
+<strong>UG/PG Project Guidance</strong>
+<span>Annual supervision of dissertations and projects for B.Com Hons., M.Com (Finance), MAE, MBA (Finance) students</span>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 4rem;">
+<h3 style="text-align: center; font-size: 2rem; color: var(--primary); margin-bottom: 3rem;">Professional Development & Training</h3>
+<div class="research-grid">
+<div class="publication-card">
+<span class="pub-type">Training Program</span>
+<div class="pub-title">ICSSR Workshop on Research Methodology</div>
+<div class="pub-journal">10 days - Bundelkhand University</div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Faculty Development</span>
+<div class="pub-title">Faculty Development Programme</div>
+<div class="pub-journal">7 days - Bundelkhand University</div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Induction Program</span>
+<div class="pub-title">Guru Dakshta Faculty Induction Programme</div>
+<div class="pub-journal">One month - UGC HRDC, University of Lucknow</div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Refresher Course</span>
+<div class="pub-title">Advances in Research Methodology</div>
+<div class="pub-journal">15 days - UGC HRDC, University of Allahabad</div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Online FDP</span>
+<div class="pub-title">MOOCs & Online Education</div>
+<div class="pub-journal">7 days - UGC-HRDC, Jai Narain Vyas University</div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Data Analytics</span>
+<div class="pub-title">Basic to Advanced Quantitative Data Analytics</div>
+<div class="pub-journal">One week - Human Behavtics Pvt Ltd, Lucknow</div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">International Webinar</span>
+<div class="pub-title">Invited Speaker - 21st Century Teaching Skills</div>
+<div class="pub-journal">Global Edu-Leaders Forum</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="publications">
+<div class="section-header">
+<h2>Publications</h2>
+<p>Contributing to academic literature through rigorous research and scholarly work</p>
+</div>
+
+<div style="display: flex; justify-content: center; gap: 3rem; margin-bottom: 4rem; flex-wrap: wrap;">
+<div style="text-align: center; padding: 2rem; background: var(--white); border-radius: 15px; box-shadow: var(--shadow); min-width: 200px;">
+<div style="font-size: 3.5rem; font-weight: 700; color: var(--primary);">14</div>
+<div style="color: #666; font-weight: 500; text-transform: uppercase; margin-top: 0.5rem;">Journal Publications</div>
+</div>
+<div style="text-align: center; padding: 2rem; background: var(--white); border-radius: 15px; box-shadow: var(--shadow); min-width: 200px;">
+<div style="font-size: 3.5rem; font-weight: 700; color: var(--primary);">7</div>
+<div style="color: #666; font-weight: 500; text-transform: uppercase; margin-top: 0.5rem;">Book Chapters</div>
+</div>
+<div style="text-align: center; padding: 2rem; background: var(--white); border-radius: 15px; box-shadow: var(--shadow); min-width: 200px;">
+<div style="font-size: 3.5rem; font-weight: 700; color: var(--primary);">22</div>
+<div style="color: #666; font-weight: 500; text-transform: uppercase; margin-top: 0.5rem;">Total Publications</div>
+</div>
+</div>
+
+<h3 style="text-align: center; font-size: 2rem; color: var(--primary); margin-bottom: 3rem;">Selected Publications</h3>
+
+<div class="research-grid">
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Chaudhary, N., & Lall, A. J.</p>
+<div class="pub-title">Assessing Perceived Risk in Consumers Preference of Street Food in Jhansi City of U.P.</div>
+<div class="pub-journal">International Journal of Creative Research Thought (IJCRT)<span class="pub-year">2023</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Dubey, A., & Lall, A. J.</p>
+<div class="pub-title">An Analysis of India-South Korea Trade Relation</div>
+<div class="pub-journal">International Journal of Humanities Social Science and Management<span class="pub-year">2023</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Lall, A. J., & Mishra, S.</p>
+<div class="pub-title">Global Presentation of Insurance Penetration and Density in context of India and BRICS Nations</div>
+<div class="pub-journal">International Journal of Innovative Research in Technology<span class="pub-year">2023</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Lall, A. J.</p>
+<div class="pub-title">A Review of Status and Rights of Acid Attack Victims in India</div>
+<div class="pub-journal">International Journal of Creative Research Thoughts (IJCRT)<span class="pub-year">2023</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Book Chapter</span>
+<p class="pub-authors">Lall, A. J., & Singh, A.</p>
+<div class="pub-title">Blogging as a New Era of Digital Entrepreneurship: A case study of Young Bloggers from Jhansi, U.P.</div>
+<div class="pub-journal">In: Entrepreneurship Culture & Economic Growth (Redvick Books)<span class="pub-year">2022</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Book Chapter</span>
+<p class="pub-authors">C.B. Singh, & Lall, A. J.</p>
+<div class="pub-title">Holistic Approach of Economic Development of Uttar Pradesh</div>
+<div class="pub-journal">In: A $5 Trillion Economy Of India: Challenges and Strategies<span class="pub-year">2021</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Lall, A. J.</p>
+<div class="pub-title">An Assessment of Parity in Higher Education in Bundelkhand Region of Uttar Pradesh</div>
+<div class="pub-journal">Journal of Emerging Technologies and Innovative Research (JETIR)<span class="pub-year">2019</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Lall, A. J.</p>
+<div class="pub-title">Female Labour Force Participation With Respect to U Shaped Hypothesis and its Association with Female Gross Enrolment Ratio in Higher Education in India</div>
+<div class="pub-journal">Socio-Economic Perspectives<span class="pub-year">2019</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Singh, C. B., & Lall, A. J.</p>
+<div class="pub-title">Social Inclusion of Women Entrepreneurs in Informal Sector of Uttar Pradesh</div>
+<div class="pub-journal">Business Ethics and Leadership<span class="pub-year">2018</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Book Chapter</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">Socio Economic Development of Tribals in India</div>
+<div class="pub-journal">In: Issues in Tribal Development (Gita Printers)<span class="pub-year">2017</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Book Chapter</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">Women Empowerment through Livelihood Security in Bundelkhand Region of Uttar Pradesh</div>
+<div class="pub-journal">In: Women Entrepreneurship in India: Potential and Prospects (Kunal Books)<span class="pub-year">2016</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Singh, C., Agarwal, P., & Lall, A. J.</p>
+<div class="pub-title">Gender Inequality in Education in Uttar Pradesh of India</div>
+<div class="pub-journal">UPUEA Economic Journal<span class="pub-year">2016</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Singh, C., Ansari, D. M., Lall, A. J., & Kamboj, R. K.</p>
+<div class="pub-title">Status and Growth of Higher Education Institutions in the Rainbow Districts of Bundelkhand Region of U.P.</div>
+<div class="pub-journal">Planning of Social Research<span class="pub-year">2016</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Conference Paper</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">A Comparative Study of Hard Skills among Educated Adolescent Girls and Young Women in Jhansi City of U.P.</div>
+<div class="pub-journal">UPUEA 12th Annual Conference<span class="pub-year">2016</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">A Micro Study on Women Domestic Workers in Informal Sector of Jhansi City of Uttar Pradesh</div>
+<div class="pub-journal">Journal of Institute of Environment and Management<span class="pub-year">2014</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Book Chapter</span>
+<p class="pub-authors">Lall, J. A., & Mishra, S.</p>
+<div class="pub-title">Violence Against Women in India</div>
+<div class="pub-journal">In: Empowerment of Women: Programmes, Policies, Issues and Challenges (Shree Publishers)<span class="pub-year">2013</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">Gender Inequality in India with special reference to Uttar Pradesh, Uttarakhand and Kerala</div>
+<div class="pub-journal">UPUEA Economic Journal<span class="pub-year">2013</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Journal Article</span>
+<p class="pub-authors">Agarwal, P., & Lall, A. J.</p>
+<div class="pub-title">Trends of FDI in India since Global Financial Meltdown</div>
+<div class="pub-journal">UPUEA Economic Journal<span class="pub-year">2013</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Book Chapter</span>
+<p class="pub-authors">Mishra, S., & Lall, A. J.</p>
+<div class="pub-title">Trend of Gross Domestic Savings with Reference to Indian Scenario</div>
+<div class="pub-journal">In: Saving in India: Trends and Prospects (Radha Publications)<span class="pub-year">2013</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Conference Paper</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">Status and Role of Educational Institutions in Economic Development of Bundelkhand Region of U.P.</div>
+<div class="pub-journal">UPUEA 8th Annual Conference<span class="pub-year">2012</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Conference Paper</span>
+<p class="pub-authors">Singh, C., & Lall, A. J.</p>
+<div class="pub-title">Status of Rural Health Infrastructure in Economic Development of Bundelkhand Region of Uttar Pradesh</div>
+<div class="pub-journal">National Conference of Rural Development, IEF, Bundelkhand University<span class="pub-year">2012</span></div>
+</div>
+
+<div class="publication-card">
+<span class="pub-type">Conference Paper</span>
+<p class="pub-authors">Lall, A. J., & Mishra, S.</p>
+<div class="pub-title">Fortitude of Educational Sector in Suppressing the Global Financial Catastrophe</div>
+<div class="pub-journal">National Seminar, Institute of Economics and Finance, Bundelkhand University<span class="pub-year">2011</span></div>
+</div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+<a href="https://www.researchgate.net/profile/Ankita-Lall" target="_blank" class="btn btn-primary">View Complete Publication List</a>
+</div>
+</section>
+
+<section id="awards" style="background: var(--primary); color: white;">
+<div class="section-header">
+<h2 style="color: white;">Awards & Recognition</h2>
+<p style="color: rgba(255,255,255,0.7);">Excellence acknowledged through prestigious awards and academic distinctions</p>
+</div>
+
+<div class="awards-wrapper">
+<div class="award-box">
+<span class="award-icon">🥇</span>
+<h3>Gold Medal</h3>
+<p>M.A. Economics - Highest Score</p>
+<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+<p style="font-size: 0.9rem; opacity: 0.8;">Bundelkhand University</p>
+<p style="font-size: 0.85rem; opacity: 0.7;">2013</p>
+</div>
+</div>
+
+<div class="award-box">
+<span class="award-icon">🥈</span>
+<h3>Silver Medal</h3>
+<p>MBEF - Highest Score</p>
+<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+<p style="font-size: 0.9rem; opacity: 0.8;">Bundelkhand University</p>
+<p style="font-size: 0.85rem; opacity: 0.7;">2006</p>
+</div>
+</div>
+
+<div class="award-box">
+<span class="award-icon">📄</span>
+<h3>Best Paper Award</h3>
+<p>Gender Inequality Index Research</p>
+<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+<p style="font-size: 0.9rem; opacity: 0.8;">UPUEA Conference</p>
+<p style="font-size: 0.85rem; opacity: 0.7;">2013</p>
+</div>
+</div>
+
+<div class="award-box">
+<span class="award-icon">♟️</span>
+<h3>Silver Medal - Chess</h3>
+<p>Inter Faculty Sports Meet</p>
+<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+<p style="font-size: 0.9rem; opacity: 0.8;">Bundelkhand University</p>
+<p style="font-size: 0.85rem; opacity: 0.7;">2017-18</p>
+</div>
+</div>
+
+<div class="award-box">
+<span class="award-icon">🎓</span>
+<h3>Highest Score</h3>
+<p>M.Phil Economics</p>
+<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2);">
+<p style="font-size: 0.9rem; opacity: 0.8;">Bundelkhand University</p>
+<p style="font-size: 0.85rem; opacity: 0.7;">2009</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="activities" style="background: white;">
+<div class="section-header">
+<h2>Academic Activities & Events</h2>
+<p>Leadership and participation in academic conferences, workshops, and institutional development</p>
+</div>
+
+<div class="activities-grid">
+<div class="card">
+<h3>🌐 Events Organized</h3>
+<ul class="list-check">
+<li><strong>International Summit (2023):</strong> Co-coordinator for 3-day International Summit on Business, Finance and Management in collaboration with Veni Creator Christian University, Florida and MIT Square, London</li>
+<li><strong>Soil & Water Conservation Workshop (2022):</strong> Organizing Secretary of 7-day workshop at Institute of Economics and Finance, Bundelkhand University</li>
+<li><strong>G-20 Debate Competition (2023):</strong> Event co-ordinator organized by Bundelkhand University G-20 Team</li>
+<li><strong>Induction Program:</strong> Co-ordinator for Two Days Induction Program in Department of Banking, Economics and Finance</li>
+<li><strong>KALRAV-2019:</strong> Event coordinator (Dance) for university cultural festival</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🏛️ Administrative Roles</h3>
+<ul class="list-check">
+<li><strong>RAISE Centre of Excellence:</strong> Member at Institute of Economics and Finance, Bundelkhand University (powered by MIT Square, London)</li>
+<li><strong>G-20 Committee:</strong> Member of Bundelkhand University G-20 Committee</li>
+<li><strong>EcoFin Club:</strong> Co-ordinator at university level</li>
+<li><strong>Confidential Work Team:</strong> Member In-charge of team handling university coding, grievance, and maintenance of evaluated answer booklets</li>
+<li><strong>Career Counselling:</strong> Team member for student career counselling at university level</li>
+<li><strong>External Examiner:</strong> Assigned by university to different colleges</li>
+<li><strong>Paper Setting & Evaluation:</strong> Paper setter and evaluator for various UG/PG courses</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>📚 Current Responsibilities at Christ Church College</h3>
+<ul class="list-check">
+<li>Faculty Advisor - Library Advisory Committee</li>
+<li>Member - Student Christian Movement (SCM) Committee</li>
+<li>Member - NAAC Steering Committee (Criteria VII)</li>
+<li>Faculty Advisor - Women Development and Gender Sensitization Cell</li>
+<li>Faculty Advisor - Career Counselling Cell</li>
+<li>Teaching B.A. and M.A. Economics courses</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="vision">
+<div class="section-header">
+<h2>Vision for the Future</h2>
+<p>Strategic roadmap for teaching excellence, research advancement, and departmental growth</p>
+</div>
+
+<div class="vision-grid">
+<div class="card">
+<h3>🎯 Teaching & Research Roadmap (Next 5 Years)</h3>
+<ul class="list-check">
+<li><strong>Learner-Centric Approach:</strong> Adopting more student-focused teaching methodologies through digital platforms and adaptive learning</li>
+<li><strong>Analytical Development:</strong> Enabling students to develop critical and analytical behavior through research-inclusive projects and field-based assignments</li>
+<li><strong>Sustainability Focus:</strong> Inculcating sustainable use of resources and environmental awareness among students</li>
+<li><strong>Value Integration:</strong> Blending cultural and moral values with 21st-century learning skills</li>
+<li><strong>Advanced Research Tools:</strong> Increasing research base through current data analysis tools and advanced methodologies</li>
+<li><strong>Publication Enhancement:</strong> Expanding publication portfolio in high-impact national and international journals</li>
+<li><strong>Interdisciplinary Collaboration:</strong> Developing research collaborations across disciplines and institutions</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🏛️ Departmental Vision (Next 5 Years)</h3>
+<ul class="list-check">
+<li><strong>Adaptive Learning:</strong> Making education more adaptable and student-friendly through innovative pedagogical approaches</li>
+<li><strong>Knowledge Enhancement:</strong> Organizing more workshops, seminars, and conferences for stakeholder development</li>
+<li><strong>Research Culture:</strong> Creating a research-oriented learning approach throughout the department</li>
+<li><strong>Sponsored Projects:</strong> Working on externally funded research projects for departmental growth</li>
+<li><strong>ICT Infrastructure:</strong> Building ICT-enabled infrastructure for modern learning environments</li>
+<li><strong>Global Collaborations:</strong> Establishing partnerships with national and international organizations for resource exchange</li>
+<li><strong>Centers of Excellence:</strong> Developing specialized centers in women's studies and regional economics</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background: white;">
+<div class="section-header">
+<h2>Get In Touch</h2>
+<p>Connect for research collaboration, academic consultation, or inquiries</p>
+</div>
+
+<div class="contact-grid">
+<div class="contact-box">
+<h3>📞 Contact Information</h3>
+
+<div class="contact-item">
+<div class="contact-icon">📧</div>
+<div class="contact-details">
+<h4>Email</h4>
+<p><a href="mailto:ankita.braganza@yahoo.co.in">ankita.braganza@yahoo.co.in</a></p>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">📱</div>
+<div class="contact-details">
+<h4>Phone</h4>
+<p>+91 7355390376</p>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">🏛️</div>
+<div class="contact-details">
+<h4>Office Address</h4>
+<p>Department of Economics<br>
+Christ Church College<br>
+Kanpur, Uttar Pradesh<br>
+India</p>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">🆔</div>
+<div class="contact-details">
+<h4>E-HRMS ID</h4>
+<p>1652639</p>
+</div>
+</div>
+</div>
+
+<div class="contact-box">
+<h3>🔗 Academic Resources</h3>
+
+<a href="https://christchurchcollege.ac.in/" class="resource-link" target="_blank">
+<strong>Christ Church College, Kanpur</strong>
+<span>Official College Website</span>
+</a>
+
+<a href="https://www.researchgate.net/profile/Ankita-Lall" class="resource-link" target="_blank">
+<strong>ResearchGate Profile</strong>
+<span>Research publications and citations</span>
+</a>
+
+<a href="https://independent.academia.edu/AnkitaLall" class="resource-link" target="_blank">
+<strong>Academia.edu Profile</strong>
+<span>Access research papers and academic work</span>
+</a>
+
+<a href="https://drive.google.com/file/d/14PyBRO8Fst39-CkaUD5tvUN1X3c2r6YW/view" class="resource-link" target="_blank">
+<strong>Download Full CV</strong>
+<span>Comprehensive curriculum vitae (PDF)</span>
+</a>
+
+<p style="margin-top: 2rem; color: #666; font-size: 0.95rem; line-height: 1.7;">For research collaborations, PhD supervision inquiries, or academic consultations, please feel free to reach out via email or phone.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-col">
+<h4>Dr. Ankita Jasmine Lall</h4>
+<p>Assistant Professor</p>
+<p>Department of Economics</p>
+<p>Christ Church College, Kanpur (U.P.)</p>
+<p style="margin-top: 1rem;">📞 +91 7355390376</p>
+<p>✉️ ankita.braganza@yahoo.co.in</p>
+</div>
+
+<div class="footer-col">
+<h4>Professional Affiliations</h4>
+<p>• Life Member, Indian Economic Association (IEA)</p>
+<p>• Life Member, Uttar Pradesh-Uttaranchal Economic Association (UPUEA)</p>
+<p>• Treasurer & Editor, WSSUDHA Foundation</p>
+<p>• Approved Ph.D. Research Guide, Bundelkhand University</p>
+</div>
+
+<div class="footer-col">
+<h4>Quick Links</h4>
+<p><a href="https://christchurchcollege.ac.in/">Christ Church College</a></p>
+<p><a href="https://www.researchgate.net/profile/Ankita-Lall">ResearchGate Profile</a></p>
+<p><a href="https://independent.academia.edu/AnkitaLall">Academia.edu</a></p>
+<p><a href="https://drive.google.com/file/d/14PyBRO8Fst39-CkaUD5tvUN1X3c2r6YW/view">Download CV</a></p>
+</div>
+
+<div class="footer-col">
+<h4>Research Interests</h4>
+<p>• Women Empowerment</p>
+<p>• Gender Economics</p>
+<p>• Higher Education Policy</p>
+<p>• Labor Economics</p>
+<p>• Regional Development</p>
+<p>• Socio-Economic Issues</p>
+</div>
+</div>
+
+<div class="copyright">
+<p>&copy; 2026 Dr. Ankita Jasmine Lall. All rights reserved.</p>
+<p style="margin-top: 0.5rem;">Assistant Professor of Economics | Christ Church College, Kanpur</p>
+</div>
+
+<div class="designer-credit">
+<p>Designed and maintained by <a href="#">Shivang Shukla</a></p>
+</div>
+</footer>
+
+<script>
+// Smooth scrolling for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+
+// Add active class to nav links on scroll
+window.addEventListener('scroll', () => {
+let navigationLinks = document.querySelectorAll('.nav-links a');
+let fromTop = window.scrollY + 100;
+
+navigationLinks.forEach(link => {
+let section = document.querySelector(link.hash);
+if (section) {
+if (
+section.offsetTop <= fromTop &&
+section.offsetTop + section.offsetHeight > fromTop
+) {
+link.classList.add('active');
+} else {
+link.classList.remove('active');
+}
+}
+});
+});
+</script>
 </body>
 </html>
